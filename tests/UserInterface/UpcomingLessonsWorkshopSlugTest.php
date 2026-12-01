@@ -94,6 +94,57 @@ final class UpcomingLessonsWorkshopSlugTest extends WebTestCase
         static::assertStringContainsString('Bałaganki', (string) $client->getResponse()->getContent());
     }
 
+    /**
+     * Sentry WARSZTATOWNIA-D2: a slug-only link to a workshop with several upcoming
+     * dates threw NonUniqueResultException instead of opening the earliest one.
+     */
+    public function testWorkshopBySlugWithSeveralUpcomingDatesOpensTheEarliest(): void
+    {
+        Clock::set(new MockClock('2024-02-20 08:00:00'));
+
+        $client = static::createClient();
+        /** @var EntityManagerInterface $em */
+        $em = static::getContainer()->get(EntityManagerInterface::class);
+
+        $first = $this->persistLessonWithSeries($em, 'Bałaganki', new \DateTimeImmutable('2024-02-21 10:30:00'));
+        $series = $first->getSeries();
+        static::assertNotNull($series);
+        foreach (['2024-02-23 10:30:00', '2024-03-05 10:30:00'] as $later) {
+            $lesson = LessonAssembler::new()
+                ->withMetadata($first->getMetadata())
+                ->withSchedule(new \DateTimeImmutable($later))
+                ->assemble();
+            $lesson->setSeries($series);
+            $em->persist($lesson);
+        }
+        $em->flush();
+
+        // Within the 7-day window, then past it (only the March date left).
+        $client->request('GET', '/warsztaty/balaganki');
+        $this->assertResponseIsSuccessful();
+        $this->assertSelectorExists('[data-modal-state="open"]');
+        static::assertStringContainsString('2024-02-21', (string) $client->getResponse()->getContent());
+
+        Clock::set(new MockClock('2024-02-24 08:00:00'));
+        $client->request('GET', '/warsztaty/balaganki');
+        $this->assertResponseIsSuccessful();
+        $this->assertSelectorExists('[data-modal-state="open"]');
+    }
+
+    /**
+     * Sentry WARSZTATOWNIA-D3: the UpcomingLessons component reads `week` from the URL
+     * itself, so a malformed value crashed the page even though the action sanitised it.
+     */
+    public function testWorkshopsPageSurvivesMalformedWeekParameter(): void
+    {
+        Clock::set(new MockClock('2024-02-20 08:00:00'));
+
+        $client = static::createClient();
+        $client->request('GET', '/warsztaty?week=-');
+
+        $this->assertResponseIsSuccessful();
+    }
+
     private function persistLessonWithSeries(
         EntityManagerInterface $em,
         string $title,

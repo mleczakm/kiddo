@@ -134,6 +134,7 @@
     "symfony/ux-dropzone": "^3.8.0",
     "symfony/ux-live-component": "^3.8.1",
     "symfony/ux-turbo": "^3.8",
+    "symfony/ux-twig-component": "^3.8",
     "symfony/validator": "8.1.*",
     "symfony/var-dumper": "8.1.*",
     "symfony/var-exporter": "8.1.*",

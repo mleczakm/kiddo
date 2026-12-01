@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Infrastructure\ImapEngine;
 
 use App\Application\CommandHandler\IncomingNotificationMailQuery;
+use DirectoryTree\ImapEngine\Exceptions\ImapConnectionException;
 use DirectoryTree\ImapEngine\MailboxInterface;
 use DirectoryTree\ImapEngine\MessageInterface;
 use DirectoryTree\ImapEngine\MessageQuery;
@@ -43,6 +44,14 @@ final readonly class AliorNotificationMailProvider implements IncomingNotificati
             $query->__call('from', ['powiadomienia@alior.pl']);
             $query->__call('unseen', []);
             yield from $query->withHeaders()->withBody()->get();
+        } catch (ImapConnectionException $exception) {
+            // Timed out / refused / dropped: Gmail hiccups like this happen and the next run
+            // 30s later reconnects. Bank mail also arrives through the signed webhook, and the
+            // admin payment panels show the last successful import, so a warning (which stays
+            // out of Sentry) is enough here (Sentry WARSZTATOWNIA-D4).
+            $this->logger->warning('Gmail IMAP connection failed', [
+                'exception' => $exception,
+            ]);
         } catch (\Throwable $exception) {
             // Deliberately doesn't restart the worker (previously called
             // CurrentWorkerRestarterInterface::restart(), i.e. $server->stop($server->worker_id)).

@@ -64,4 +64,14 @@ final class UpcomingLessonsWeekNavigationTest extends UpcomingLessonsComponentTe
             static::assertEquals($expectedEnd, $weekEnd->format('Y-m-d'), "Week end failed for date: {$weekDate}");
         }
     }
+
+    public function testMalformedWeekFallsBackToToday(): void
+    {
+        Clock::set(new MockClock('2024-02-20 14:30:00'));
+        $this->component->week = '-';
+
+        $this->component->normalizeWeek();
+
+        static::assertSame('2024-02-20', $this->component->week);
+    }
 }

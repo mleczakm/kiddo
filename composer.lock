@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "6345129e548d5b8ba12d2ba196c622ce",
+    "content-hash": "b0f3583b970cb047454571c22ac6685c",
     "packages": [
         {
             "name": "aeon-php/calendar",

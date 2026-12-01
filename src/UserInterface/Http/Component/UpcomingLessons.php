@@ -15,7 +15,9 @@ use Symfony\UX\LiveComponent\Attribute\AsLiveComponent;
 use Symfony\UX\LiveComponent\Attribute\LiveAction;
 use Symfony\UX\LiveComponent\Attribute\LiveArg;
 use Symfony\UX\LiveComponent\Attribute\LiveProp;
+use Symfony\UX\LiveComponent\Attribute\PostHydrate;
 use Symfony\UX\LiveComponent\DefaultActionTrait;
+use Symfony\UX\TwigComponent\Attribute\PostMount;
 
 #[AsLiveComponent('UpcomingLessons')]
 class UpcomingLessons
@@ -55,6 +57,13 @@ class UpcomingLessons
         private Security $security,
     ) {
         $this->week = Clock::get()->now()->format('Y-m-d');
+    }
+
+    #[PostMount]
+    #[PostHydrate]
+    public function normalizeWeek(): void
+    {
+        $this->week = WeekParameter::normalize($this->week);
     }
 
     #[LiveAction]

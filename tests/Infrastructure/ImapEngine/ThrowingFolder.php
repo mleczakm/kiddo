@@ -9,9 +9,11 @@ use DirectoryTree\ImapEngine\Testing\FakeFolder;
 
 class ThrowingFolder extends FakeFolder
 {
+    public ?\Throwable $exception = null;
+
     #[\Override]
     public function messages(): MessageQueryInterface
     {
-        throw new \ErrorException('Simulated exception');
+        throw $this->exception ?? new \ErrorException('Simulated exception');
     }
 }

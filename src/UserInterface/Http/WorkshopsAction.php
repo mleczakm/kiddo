@@ -116,7 +116,8 @@ class WorkshopsAction extends AbstractController
                         AND (s.id IS NULL OR s.visible = true)
                         DQL)
                     ->setParameter('slug', $slug)
-                    ->setParameter('schedule', $schedule);
+                    ->setParameter('schedule', $schedule)
+                    ->setMaxResults(1);
 
                 /** @var Lesson|null $lesson */
                 $lesson = $query->getOneOrNullResult();
@@ -147,7 +148,9 @@ class WorkshopsAction extends AbstractController
                 DQL)
             ->setParameter('slug', $slug)
             ->setParameter('start', $startDate)
-            ->setParameter('end', $endDate);
+            ->setParameter('end', $endDate)
+            // A workshop usually has several dates in the window: take the earliest.
+            ->setMaxResults(1);
 
         /** @var Lesson|null $lesson */
         $lesson = $query->getOneOrNullResult();
@@ -170,7 +173,8 @@ class WorkshopsAction extends AbstractController
                 ORDER BY l.schedule ASC
                 DQL)
             ->setParameter('slug', $slug)
-            ->setParameter('now', $now);
+            ->setParameter('now', $now)
+            ->setMaxResults(1);
 
         /** @var Lesson|null */
         return $query->getOneOrNullResult();

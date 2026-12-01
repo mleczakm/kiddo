@@ -10,7 +10,9 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\Clock\Clock;
 use Symfony\UX\LiveComponent\Attribute\AsLiveComponent;
 use Symfony\UX\LiveComponent\Attribute\LiveProp;
+use Symfony\UX\LiveComponent\Attribute\PostHydrate;
 use Symfony\UX\LiveComponent\DefaultActionTrait;
+use Symfony\UX\TwigComponent\Attribute\PostMount;
 
 #[AsLiveComponent]
 final class UpcomingLessonsComponent extends AbstractController
@@ -24,6 +26,13 @@ final class UpcomingLessonsComponent extends AbstractController
         private readonly LessonRepository $lessonRepository,
     ) {
         $this->week = Clock::get()->now()->format('Y-m-d');
+    }
+
+    #[PostMount]
+    #[PostHydrate]
+    public function normalizeWeek(): void
+    {
+        $this->week = WeekParameter::normalize($this->week);
     }
 
     /**
