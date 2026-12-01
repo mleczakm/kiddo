@@ -31,7 +31,7 @@ final class BatchPaymentMatchingTest extends TestCase
                 new PaymentCode($late, 'LATE'),
                 new PaymentCode($early, 'EARL'),
             ]);
-        $workflow = $this->createMock(PaymentStateMachineInterface::class);
+        $workflow = $this->createStub(PaymentStateMachineInterface::class);
         $workflow->method('can')->willReturn(false);
         $bus = $this->createMock(MessageBusInterface::class);
         $bus->expects(static::never())->method('dispatch');

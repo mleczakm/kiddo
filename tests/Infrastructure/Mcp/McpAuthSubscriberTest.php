@@ -115,7 +115,7 @@ final class McpAuthSubscriberTest extends TestCase
 
     private function featureManagerAlwaysEnabled(): FeatureManager
     {
-        $featureManager = $this->createMock(FeatureManager::class);
+        $featureManager = $this->createStub(FeatureManager::class);
         $featureManager->method('isEnabled')->willReturn(true);
 
         return $featureManager;
@@ -132,7 +132,7 @@ final class McpAuthSubscriberTest extends TestCase
             $request->headers->set($name, $value);
         }
 
-        $kernel = $this->createMock(KernelInterface::class);
+        $kernel = $this->createStub(KernelInterface::class);
 
         return new RequestEvent($kernel, $request, HttpKernelInterface::MAIN_REQUEST);
     }

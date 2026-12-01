@@ -22,10 +22,10 @@ final class WebPushSenderTest extends TestCase
         $subscriptions->expects($this->never())->method('findByUser');
 
         $sender = new WebPushSender(
-            $this->createMock(ClientInterface::class),
+            $this->createStub(ClientInterface::class),
             ['subject' => '', 'publicKey' => '', 'privateKey' => ''],
             $subscriptions,
-            $this->createMock(EntityManagerInterface::class),
+            $this->createStub(EntityManagerInterface::class),
             new NullLogger(),
         );
 
@@ -44,7 +44,7 @@ final class WebPushSenderTest extends TestCase
             $httpClient,
             ['subject' => 'mailto:test@example.com', 'publicKey' => 'public-key', 'privateKey' => 'private-key'],
             $subscriptions,
-            $this->createMock(EntityManagerInterface::class),
+            $this->createStub(EntityManagerInterface::class),
             new NullLogger(),
         );
 

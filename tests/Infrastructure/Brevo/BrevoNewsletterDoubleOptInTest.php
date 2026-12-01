@@ -104,7 +104,7 @@ final class BrevoNewsletterDoubleOptInTest extends BrevoNewsletterServiceTestCas
         ]));
 
         $this->expectException(\RuntimeException::class);
-        $this->expectExceptionMessage('Brevo API request failed with HTTP 400');
+        $this->expectExceptionMessageIsOrContains('Brevo API request failed with HTTP 400');
         $service->sendDoubleOptInConfirmation('a@b.com');
     }
 }

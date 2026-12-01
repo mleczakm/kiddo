@@ -29,7 +29,7 @@ class RequestConnectionEnsurerTest extends TestCase
 
         $request = Request::create('any');
         $event = new RequestEvent(
-            $this->createMock(HttpKernelInterface::class),
+            $this->createStub(HttpKernelInterface::class),
             $request,
             HttpKernelInterface::MAIN_REQUEST,
         );

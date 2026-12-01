@@ -18,7 +18,7 @@ final class PricingControllerTest extends WebTestCase
     public function testThrowsNotFoundWhenThePricingAdminFlagIsDisabled(): void
     {
         $disabled = $this->createMock(FeatureManager::class);
-        $disabled->method('isEnabled')->with('pricing_admin')->willReturn(false);
+        $disabled->expects(static::atLeastOnce())->method('isEnabled')->with('pricing_admin')->willReturn(false);
 
         $controller = new PricingController($disabled);
 

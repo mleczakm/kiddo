@@ -86,7 +86,7 @@ final class RefundLessonBookingHandlerTest extends KernelTestCase
         $handler = $container->get(RefundLessonBookingHandler::class);
 
         $this->expectException(\RuntimeException::class);
-        $this->expectExceptionMessage('Refund is not available within 24h of the lesson');
+        $this->expectExceptionMessageIsOrContains('Refund is not available within 24h of the lesson');
 
         $handler(new RefundLessonBooking($booking->getId(), $lesson->getId(), $customer, 'Proszę o zwrot.'));
     }

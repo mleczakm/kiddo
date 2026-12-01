@@ -134,7 +134,7 @@ final class ChangeCartParticipantTest extends KernelTestCase
         $user = $this->persistCustomer($em);
 
         $this->expectException(\InvalidArgumentException::class);
-        $this->expectExceptionMessage('not found');
+        $this->expectExceptionMessageIsOrContains('not found');
         $changeParticipant(new Ulid(), null, $this->idOf($user));
     }
 
@@ -187,7 +187,7 @@ final class ChangeCartParticipantTest extends KernelTestCase
         );
 
         $this->expectException(\InvalidArgumentException::class);
-        $this->expectExceptionMessage('Participant');
+        $this->expectExceptionMessageIsOrContains('Participant');
         $changeParticipant($item->id, (string) new Ulid(), $this->idOf($user));
     }
 

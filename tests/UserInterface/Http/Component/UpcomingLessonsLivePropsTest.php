@@ -26,9 +26,9 @@ final class UpcomingLessonsLivePropsTest extends UpcomingLessonsTestCase
         $this->component->limit = 3;
 
         $mockLessons = [
-            $this->createMock(Lesson::class),
-            $this->createMock(Lesson::class),
-            $this->createMock(Lesson::class),
+            $this->createStub(Lesson::class),
+            $this->createStub(Lesson::class),
+            $this->createStub(Lesson::class),
         ];
 
         $this->lessonRepository
@@ -51,11 +51,11 @@ final class UpcomingLessonsLivePropsTest extends UpcomingLessonsTestCase
         static::assertNull($this->component->limit);
 
         $mockLessons = [
-            $this->createMock(Lesson::class),
-            $this->createMock(Lesson::class),
-            $this->createMock(Lesson::class),
-            $this->createMock(Lesson::class),
-            $this->createMock(Lesson::class),
+            $this->createStub(Lesson::class),
+            $this->createStub(Lesson::class),
+            $this->createStub(Lesson::class),
+            $this->createStub(Lesson::class),
+            $this->createStub(Lesson::class),
         ];
 
         $this->lessonRepository

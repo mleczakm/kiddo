@@ -88,9 +88,9 @@ final class UpcomingLessonsFiltersTest extends UpcomingLessonsTestCase
     public function testGetWorkshopsReturnsRepositoryResults(): void
     {
         $expectedLessons = [
-            $this->createMock(Lesson::class),
-            $this->createMock(Lesson::class),
-            $this->createMock(Lesson::class),
+            $this->createStub(Lesson::class),
+            $this->createStub(Lesson::class),
+            $this->createStub(Lesson::class),
         ];
 
         $this->lessonRepository->method('findByFilters')->willReturn($expectedLessons);
@@ -105,7 +105,7 @@ final class UpcomingLessonsFiltersTest extends UpcomingLessonsTestCase
     {
         $this->component->limit = 2;
 
-        $mockLessons = [$this->createMock(Lesson::class), $this->createMock(Lesson::class)];
+        $mockLessons = [$this->createStub(Lesson::class), $this->createStub(Lesson::class)];
 
         $this->lessonRepository
             ->expects($this->once())

@@ -35,7 +35,7 @@ final class SwooleTaskWorkerContextTest extends TestCase
 
     public function testReturnsTaskWorkerFlagFromServer(): void
     {
-        $server = $this->createMock(Server::class);
+        $server = $this->createStub(Server::class);
         $server->taskworker = true;
 
         $provider = $this->createMock(SwooleServerProviderInterface::class);

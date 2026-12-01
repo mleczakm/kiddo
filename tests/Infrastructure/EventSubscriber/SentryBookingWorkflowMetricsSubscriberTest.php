@@ -40,7 +40,7 @@ class SentryBookingWorkflowMetricsSubscriberTest extends TestCase
         $booking = BookingAssembler::new()->assemble();
 
         $transition = new Transition('cancel', ['pending'], ['cancelled']);
-        $event = $this->createMock(Event::class);
+        $event = $this->createStub(Event::class);
         $event->method('getSubject')->willReturn($booking);
         $event->method('getTransition')->willReturn($transition);
 
@@ -55,7 +55,7 @@ class SentryBookingWorkflowMetricsSubscriberTest extends TestCase
     public function testOnBookingTransitionDoesNothingWhenSubjectIsNotBooking(): void
     {
         $transition = new Transition('cancel', ['pending'], ['cancelled']);
-        $event = $this->createMock(Event::class);
+        $event = $this->createStub(Event::class);
         $event->method('getSubject')->willReturn(new \stdClass());
         $event->method('getTransition')->willReturn($transition);
 
@@ -69,7 +69,7 @@ class SentryBookingWorkflowMetricsSubscriberTest extends TestCase
         $booking = BookingAssembler::new()->assemble();
 
         $transition = new Transition('confirm', ['pending'], ['active']);
-        $event = $this->createMock(Event::class);
+        $event = $this->createStub(Event::class);
         $event->method('getSubject')->willReturn($booking);
         $event->method('getTransition')->willReturn($transition);
 

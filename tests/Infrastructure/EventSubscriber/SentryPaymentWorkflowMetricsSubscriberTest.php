@@ -41,7 +41,7 @@ class SentryPaymentWorkflowMetricsSubscriberTest extends TestCase
         $payment = PaymentAssembler::new()->withAmount(Money::of('100.00', 'PLN'))->assemble();
 
         $transition = new Transition('pay', ['pending'], ['paid']);
-        $event = $this->createMock(Event::class);
+        $event = $this->createStub(Event::class);
         $event->method('getSubject')->willReturn($payment);
         $event->method('getTransition')->willReturn($transition);
 
@@ -56,7 +56,7 @@ class SentryPaymentWorkflowMetricsSubscriberTest extends TestCase
     public function testOnPaymentTransitionDoesNothingWhenSubjectIsNotPayment(): void
     {
         $transition = new Transition('pay', ['pending'], ['paid']);
-        $event = $this->createMock(Event::class);
+        $event = $this->createStub(Event::class);
         $event->method('getSubject')->willReturn(new \stdClass());
         $event->method('getTransition')->willReturn($transition);
 
@@ -71,7 +71,7 @@ class SentryPaymentWorkflowMetricsSubscriberTest extends TestCase
         $payment = PaymentAssembler::new()->assemble();
 
         $transition = new Transition('expire', ['pending'], ['expired']);
-        $event = $this->createMock(Event::class);
+        $event = $this->createStub(Event::class);
         $event->method('getSubject')->willReturn($payment);
         $event->method('getTransition')->willReturn($transition);
 

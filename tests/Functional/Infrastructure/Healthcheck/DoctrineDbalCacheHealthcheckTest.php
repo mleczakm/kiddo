@@ -35,7 +35,7 @@ final class DoctrineDbalCacheHealthcheckTest extends KernelTestCase
     public function testHealthcheckFailsWhenDatabaseConnectionIsUnavailable(): void
     {
         // Create a mock connection that throws an exception
-        $mockConnection = $this->createMock(Connection::class);
+        $mockConnection = $this->createStub(Connection::class);
         $mockConnection
             ->method('getDatabasePlatform')
             ->willThrowException(
@@ -53,7 +53,7 @@ final class DoctrineDbalCacheHealthcheckTest extends KernelTestCase
 
     public function testHealthcheckFailsWhenDatabaseThrowsGenericException(): void
     {
-        $mockConnection = $this->createMock(Connection::class);
+        $mockConnection = $this->createStub(Connection::class);
         $mockConnection->method('getDatabasePlatform')->willThrowException(new \Exception('Some database error'));
 
         $healthcheckWithBrokenConnection = new DoctrineDbalCacheHealthcheck($mockConnection);

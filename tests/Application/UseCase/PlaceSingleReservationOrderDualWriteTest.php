@@ -90,7 +90,7 @@ final class PlaceSingleReservationOrderDualWriteTest extends KernelTestCase
         $em->persist($lesson);
         $em->flush();
 
-        $alwaysEnabled = $this->createMock(FeatureManager::class);
+        $alwaysEnabled = $this->createStub(FeatureManager::class);
         // dynamic_pricing is left off here so this test's assertions stay focused on the
         // order dual-write, not pricing (see PriceQuoterTest/PlaceSingleReservation*PricingTest
         // for that).
@@ -133,7 +133,7 @@ final class PlaceSingleReservationOrderDualWriteTest extends KernelTestCase
             $orderPlacementService,
             $shadowPricing,
             $priceQuoter,
-            $this->createMock(WaitlistEntryRepositoryInterface::class),
+            $this->createStub(WaitlistEntryRepositoryInterface::class),
             $bookingConsentManager,
             $stateMachines,
         );

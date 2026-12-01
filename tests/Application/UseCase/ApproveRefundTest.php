@@ -134,7 +134,7 @@ final class ApproveRefundTest extends KernelTestCase
         static::assertNotNull($plainUserId);
 
         $this->expectException(\RuntimeException::class);
-        $this->expectExceptionMessage('not authorized');
+        $this->expectExceptionMessageIsOrContains('not authorized');
 
         ($this->approveRefund)($refundRequest->getId(), $plainUserId, null);
     }
@@ -151,7 +151,7 @@ final class ApproveRefundTest extends KernelTestCase
         ($this->approveRefund)($refundRequest->getId(), $adminId, 'First decision');
 
         $this->expectException(\RuntimeException::class);
-        $this->expectExceptionMessage('already been decided');
+        $this->expectExceptionMessageIsOrContains('already been decided');
 
         ($this->approveRefund)($refundRequest->getId(), $adminId, 'Second decision attempt');
     }

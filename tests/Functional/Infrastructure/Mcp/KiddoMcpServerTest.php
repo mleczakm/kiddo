@@ -25,7 +25,6 @@ final class KiddoMcpServerTest extends KernelTestCase
 
         /** @var RegistryInterface $registry */
         $registry = static::getContainer()->get('mcp.server.kiddo.registry');
-        /** @var list<Tool> $tools */
         $tools = [...$registry->getTools()->references];
         $names = array_map(static fn(Tool $tool): string => $tool->name, $tools);
 

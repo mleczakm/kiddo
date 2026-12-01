@@ -19,7 +19,7 @@ final class SampleResourceUsageHandlerTest extends TestCase
     public function testEmitsMemorySocketAndProcessMetricsPlusOneLogLine(): void
     {
         $recorded = [];
-        $metrics = $this->createMock(MetricsRecorderInterface::class);
+        $metrics = $this->createStub(MetricsRecorderInterface::class);
         $metrics
             ->method('distribution')
             ->willReturnCallback(static function (

@@ -18,7 +18,7 @@ class StaticEndpointActionTest extends TestCase
 {
     public function testInvokeReturnsContentFromSetting(): void
     {
-        $setting = $this->createMock(Setting::class);
+        $setting = $this->createStub(Setting::class);
         $setting
             ->method('getContent')
             ->willReturn([
@@ -27,7 +27,11 @@ class StaticEndpointActionTest extends TestCase
             ]);
 
         $settingRepository = $this->createMock(SettingRepository::class);
-        $settingRepository->method('findOneByKey')->with('static_endpoint_robots.txt')->willReturn($setting);
+        $settingRepository
+            ->expects(static::atLeastOnce())
+            ->method('findOneByKey')
+            ->with('static_endpoint_robots.txt')
+            ->willReturn($setting);
 
         $action = new StaticEndpointAction($settingRepository);
         $request = Request::create('/robots.txt');
@@ -41,7 +45,11 @@ class StaticEndpointActionTest extends TestCase
     public function testInvokeReturns404WhenSettingNotFound(): void
     {
         $settingRepository = $this->createMock(SettingRepository::class);
-        $settingRepository->method('findOneByKey')->with('static_endpoint_robots.txt')->willReturn(null);
+        $settingRepository
+            ->expects(static::atLeastOnce())
+            ->method('findOneByKey')
+            ->with('static_endpoint_robots.txt')
+            ->willReturn(null);
 
         $action = new StaticEndpointAction($settingRepository);
         $request = Request::create('/robots.txt');
@@ -53,7 +61,7 @@ class StaticEndpointActionTest extends TestCase
 
     public function testInvokeHandlesMissingContentType(): void
     {
-        $setting = $this->createMock(Setting::class);
+        $setting = $this->createStub(Setting::class);
         $setting
             ->method('getContent')
             ->willReturn([
@@ -74,7 +82,7 @@ class StaticEndpointActionTest extends TestCase
 
     public function testInvokeHandlesMissingBody(): void
     {
-        $setting = $this->createMock(Setting::class);
+        $setting = $this->createStub(Setting::class);
         $setting
             ->method('getContent')
             ->willReturn([
@@ -108,7 +116,7 @@ class StaticEndpointActionTest extends TestCase
     #[DataProvider('validStaticEndpointsProvider')]
     public function testValidStaticEndpoints(string $path): void
     {
-        $setting = $this->createMock(Setting::class);
+        $setting = $this->createStub(Setting::class);
         $setting
             ->method('getContent')
             ->willReturn([
@@ -118,6 +126,7 @@ class StaticEndpointActionTest extends TestCase
 
         $settingRepository = $this->createMock(SettingRepository::class);
         $settingRepository
+            ->expects(static::atLeastOnce())
             ->method('findOneByKey')
             ->with('static_endpoint_' . $path)
             ->willReturn($setting);

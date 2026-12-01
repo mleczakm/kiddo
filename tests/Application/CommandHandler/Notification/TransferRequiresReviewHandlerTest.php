@@ -119,7 +119,7 @@ class TransferRequiresReviewHandlerTest extends KernelTestCase
         $transfer = TransferAssembler::new()->assemble();
 
         $this->expectException(\LogicException::class);
-        $this->expectExceptionMessage('Cannot notify about a transfer that has not been persisted.');
+        $this->expectExceptionMessageIsOrContains('Cannot notify about a transfer that has not been persisted.');
 
         ($this->handler)(new TransferRequiresReviewCommand($transfer));
     }

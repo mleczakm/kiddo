@@ -89,7 +89,7 @@ final class RemoveCartItemTest extends KernelTestCase
         $user = $this->persistCustomer($em);
 
         $this->expectException(\InvalidArgumentException::class);
-        $this->expectExceptionMessage('not found');
+        $this->expectExceptionMessageIsOrContains('not found');
         $removeCartItem(new Ulid(), $this->idOf($user));
     }
 

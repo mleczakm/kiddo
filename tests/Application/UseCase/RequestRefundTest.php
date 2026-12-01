@@ -133,7 +133,7 @@ final class RequestRefundTest extends KernelTestCase
         static::assertNotNull($adminId);
 
         $this->expectException(\RuntimeException::class);
-        $this->expectExceptionMessage('Cannot request refund for this booking in its current state');
+        $this->expectExceptionMessageIsOrContains('Cannot request refund for this booking in its current state');
 
         ($this->requestRefund)($booking->getId(), $lesson->getId(), $adminId, null);
     }
@@ -160,7 +160,7 @@ final class RequestRefundTest extends KernelTestCase
     public function testAnUnknownRequestingUserIsRejected(): void
     {
         $this->expectException(\InvalidArgumentException::class);
-        $this->expectExceptionMessage('User 999999999 not found');
+        $this->expectExceptionMessageIsOrContains('User 999999999 not found');
 
         ($this->requestRefund)(new Ulid(), new Ulid(), 999_999_999, null);
     }

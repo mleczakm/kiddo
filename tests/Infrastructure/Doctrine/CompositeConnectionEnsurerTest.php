@@ -27,7 +27,7 @@ final class CompositeConnectionEnsurerTest extends TestCase
     public function testEnsureConnectionStopsAndPropagatesFirstFailure(): void
     {
         $this->expectException(RuntimeException::class);
-        $this->expectExceptionMessage('first failed');
+        $this->expectExceptionMessageIsOrContains('first failed');
 
         $first = $this->createMock(ConnectionEnsurerInterface::class);
         $first

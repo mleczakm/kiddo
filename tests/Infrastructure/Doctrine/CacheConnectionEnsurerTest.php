@@ -23,7 +23,7 @@ final class CacheConnectionEnsurerTest extends TestCase
             ->expects($this->once())
             ->method('executeQuery')
             ->with('SELECT 1')
-            ->willReturn($this->createMock(Result::class));
+            ->willReturn($this->createStub(Result::class));
 
         new CacheConnectionEnsurer($connection)->ensureConnection();
     }
@@ -37,7 +37,7 @@ final class CacheConnectionEnsurerTest extends TestCase
             ->expects($this->once())
             ->method('executeQuery')
             ->with('SELECT 1')
-            ->willReturn($this->createMock(Result::class));
+            ->willReturn($this->createStub(Result::class));
 
         new CacheConnectionEnsurer($connection)->ensureConnection();
     }
@@ -68,7 +68,7 @@ final class CacheConnectionEnsurerTest extends TestCase
     public function testEnsureConnectionThrowsExceptionAfterMaxRetries(): void
     {
         $this->expectException(Exception::class);
-        $this->expectExceptionMessage('no connection to the server');
+        $this->expectExceptionMessageIsOrContains('no connection to the server');
 
         $connection = $this->createMock(Connection::class);
         $connection->expects($this->once())->method('isTransactionActive')->willReturn(false);

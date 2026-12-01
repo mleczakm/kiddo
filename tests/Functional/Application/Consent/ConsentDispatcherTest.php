@@ -48,7 +48,7 @@ final class ConsentDispatcherTest extends KernelTestCase
     {
         self::bootKernel();
         $container = self::getContainer();
-        $bus = $this->createMock(MessageBusInterface::class);
+        $bus = $this->createStub(MessageBusInterface::class);
         $bus->method('dispatch')->willThrowException(new RuntimeException('bus down'));
 
         $dispatcher = new ConsentDispatcher($bus, new NullLogger());

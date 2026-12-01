@@ -22,11 +22,11 @@ final class LessonVoterTest extends TestCase
     public function testAdminIsAlwaysGranted(): void
     {
         $security = $this->createMock(Security::class);
-        $security->method('isGranted')->with('ROLE_ADMIN')->willReturn(true);
+        $security->expects(static::atLeastOnce())->method('isGranted')->with('ROLE_ADMIN')->willReturn(true);
 
         $voter = new LessonVoter($security);
         $lesson = LessonAssembler::new()->assemble();
-        $token = $this->createMock(TokenInterface::class);
+        $token = $this->createStub(TokenInterface::class);
 
         $result = $voter->vote($token, $lesson, [LessonVoter::VIEW]);
 
@@ -44,7 +44,7 @@ final class LessonVoterTest extends TestCase
         $lesson = LessonAssembler::new()->assemble();
         $lesson->addInstructor($host);
 
-        $token = $this->createMock(TokenInterface::class);
+        $token = $this->createStub(TokenInterface::class);
         $token->method('getUser')->willReturn($host);
 
         $result = $voter->vote($token, $lesson, [LessonVoter::VIEW]);
@@ -64,7 +64,7 @@ final class LessonVoterTest extends TestCase
         $lesson = LessonAssembler::new()->assemble();
         $lesson->addInstructor($otherInstructor);
 
-        $token = $this->createMock(TokenInterface::class);
+        $token = $this->createStub(TokenInterface::class);
         $token->method('getUser')->willReturn($host);
 
         $result = $voter->vote($token, $lesson, [LessonVoter::VIEW]);
@@ -85,7 +85,7 @@ final class LessonVoterTest extends TestCase
         $series->addInstructor($host);
         $lesson->setSeries($series);
 
-        $token = $this->createMock(TokenInterface::class);
+        $token = $this->createStub(TokenInterface::class);
         $token->method('getUser')->willReturn($host);
 
         $result = $voter->vote($token, $lesson, [LessonVoter::VIEW]);
@@ -103,7 +103,7 @@ final class LessonVoterTest extends TestCase
         $voter = new LessonVoter($security);
         $lesson = LessonAssembler::new()->assemble();
 
-        $token = $this->createMock(TokenInterface::class);
+        $token = $this->createStub(TokenInterface::class);
         $token->method('getUser')->willReturn($user);
 
         $result = $voter->vote($token, $lesson, [LessonVoter::VIEW]);

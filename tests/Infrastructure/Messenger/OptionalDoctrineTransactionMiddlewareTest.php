@@ -30,7 +30,7 @@ final class OptionalDoctrineTransactionMiddlewareTest extends TestCase
         $this->entityManager = $this->createMock(EntityManagerInterface::class);
         $this->entityManager->method('getConnection')->willReturn($this->connection);
 
-        $registry = $this->createMock(ManagerRegistry::class);
+        $registry = $this->createStub(ManagerRegistry::class);
         $registry->method('getManager')->willReturn($this->entityManager);
 
         $this->middleware = new OptionalDoctrineTransactionMiddleware($registry);

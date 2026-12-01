@@ -40,7 +40,7 @@ class ImportTransfersFromMailHandlerTest extends TestCase
                 return true;
             });
         $messengerFake = new MessengerFake();
-        $this->makeHandler($messengerFake, $query, $this->createMock(TransferRepositoryInterface::class), $importer)(
+        $this->makeHandler($messengerFake, $query, $this->createStub(TransferRepositoryInterface::class), $importer)(
             new ImportTransfersFromMail(),
         );
         static::assertEmpty($messengerFake->dispatched);
@@ -60,7 +60,7 @@ class ImportTransfersFromMailHandlerTest extends TestCase
             $this->makeHandler(
                 new MessengerFake(),
                 $query,
-                $this->createMock(TransferRepositoryInterface::class),
+                $this->createStub(TransferRepositoryInterface::class),
                 $importer,
             )(new ImportTransfersFromMail());
             static::fail('The import failure should be propagated so the scheduler retries it');
@@ -82,7 +82,7 @@ class ImportTransfersFromMailHandlerTest extends TestCase
             $messengerFake,
             $incomingQuery,
             $transferRepository,
-            $this->createMock(LoggerInterface::class),
+            $this->createStub(LoggerInterface::class),
             mailboxUsername: 'user@example.com',
             mailboxPassword: bin2hex(random_bytes(16)),
         );
@@ -111,7 +111,7 @@ class ImportTransfersFromMailHandlerTest extends TestCase
             ->with('Mailbox credentials missing/invalid: skipping IMAP read, rematching unmatched transfers instead');
 
         new ImportTransfersFromMailHandler(
-            $this->createMock(IncomingBankMailImporterInterface::class),
+            $this->createStub(IncomingBankMailImporterInterface::class),
             $messengerFake = new MessengerFake(),
             $incomingQuery,
             $transferRepository,

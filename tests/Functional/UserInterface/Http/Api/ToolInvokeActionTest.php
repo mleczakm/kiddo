@@ -182,7 +182,7 @@ final class ToolInvokeActionTest extends WebTestCase
         static::bootKernel();
         $container = static::getContainer();
         $disabled = $this->createMock(FeatureManager::class);
-        $disabled->method('isEnabled')->with('chat_assistant')->willReturn(false);
+        $disabled->expects(static::atLeastOnce())->method('isEnabled')->with('chat_assistant')->willReturn(false);
 
         /** @var ChatToolRegistry $registry */
         $registry = $container->get(ChatToolRegistry::class);

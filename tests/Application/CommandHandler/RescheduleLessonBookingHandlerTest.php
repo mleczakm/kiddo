@@ -159,7 +159,7 @@ class RescheduleLessonBookingHandlerTest extends KernelTestCase
         [, $customer, , $oldLesson, $newLesson, $booking] = $this->arrangeCustomerBooking(oldLessonIn: '+3 hours');
 
         $this->expectException(\RuntimeException::class);
-        $this->expectExceptionMessage('Reschedule is not allowed for this booking');
+        $this->expectExceptionMessageIsOrContains('Reschedule is not allowed for this booking');
         $this->handle(
             new RescheduleLessonBooking($booking->getId(), $oldLesson->getId(), $newLesson->getId(), $customer),
         );

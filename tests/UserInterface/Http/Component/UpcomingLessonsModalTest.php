@@ -41,7 +41,7 @@ final class UpcomingLessonsModalTest extends UpcomingLessonsTestCase
             category: 'test',
             slug: 'balaganki',
         );
-        $lesson = $this->createMock(Lesson::class);
+        $lesson = $this->createStub(Lesson::class);
         $lesson->method('getMetadata')->willReturn($metadata);
         $lesson->schedule = new \DateTimeImmutable('2024-02-21 10:30:00');
 

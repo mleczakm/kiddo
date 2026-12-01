@@ -21,7 +21,7 @@ final class NewsletterSubscriptionManagerTest extends TestCase
 {
     private function activityLogger(): ActivityLogger
     {
-        return new ActivityLogger($this->createMock(EventDispatcherInterface::class));
+        return new ActivityLogger($this->createStub(EventDispatcherInterface::class));
     }
 
     private function urlGenerator(): UrlGeneratorInterface

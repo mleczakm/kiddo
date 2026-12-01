@@ -138,7 +138,7 @@ final class CancelBookingOccurrenceTest extends KernelTestCase
     public function testAnUnknownUserIsRejected(): void
     {
         $this->expectException(\InvalidArgumentException::class);
-        $this->expectExceptionMessage('User 999999999 not found');
+        $this->expectExceptionMessageIsOrContains('User 999999999 not found');
 
         ($this->cancelBookingOccurrence)(new Ulid(), new Ulid(), 999_999_999, null);
     }

@@ -207,7 +207,7 @@ final class ChatSignedUrlActionTest extends WebTestCase
         static::bootKernel();
         $container = static::getContainer();
         $disabled = $this->createMock(FeatureManager::class);
-        $disabled->method('isEnabled')->with('chat_assistant')->willReturn(false);
+        $disabled->expects(static::atLeastOnce())->method('isEnabled')->with('chat_assistant')->willReturn(false);
 
         /** @var ElevenLabsClient $elevenLabs */
         $elevenLabs = $container->get(ElevenLabsClient::class);

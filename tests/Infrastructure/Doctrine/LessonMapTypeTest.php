@@ -90,7 +90,7 @@ final class LessonMapTypeTest extends TestCase
         ], JSON_THROW_ON_ERROR);
 
         $this->expectException(\UnexpectedValueException::class);
-        $this->expectExceptionMessage('Lesson map entries must be strings or objects.');
+        $this->expectExceptionMessageIsOrContains('Lesson map entries must be strings or objects.');
 
         $this->type->convertToPHPValue($payload, $this->platform);
     }

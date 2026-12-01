@@ -36,8 +36,8 @@ final class WorkshopTermsPdfProviderTest extends TestCase
     public function testExistsIsTrueWhenThePdfFileIsPresent(): void
     {
         $provider = new WorkshopTermsPdfProvider(
-            $this->createMock(FileRepositoryInterface::class),
-            $this->createMock(FileStorageInterface::class),
+            $this->createStub(FileRepositoryInterface::class),
+            $this->createStub(FileStorageInterface::class),
             $this->pdfPath,
         );
 
@@ -47,8 +47,8 @@ final class WorkshopTermsPdfProviderTest extends TestCase
     public function testExistsIsFalseWhenThePdfFileIsMissing(): void
     {
         $provider = new WorkshopTermsPdfProvider(
-            $this->createMock(FileRepositoryInterface::class),
-            $this->createMock(FileStorageInterface::class),
+            $this->createStub(FileRepositoryInterface::class),
+            $this->createStub(FileStorageInterface::class),
             $this->pdfPath . '-missing',
         );
 

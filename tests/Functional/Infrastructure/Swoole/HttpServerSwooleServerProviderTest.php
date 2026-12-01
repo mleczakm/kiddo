@@ -32,7 +32,7 @@ final class HttpServerSwooleServerProviderTest extends KernelTestCase
     public function testGetServerReturnsSwooleServer(): void
     {
         $this->expectException(UninitializedException::class);
-        $this->expectExceptionMessage('Swoole HTTP Server has not been setup yet');
+        $this->expectExceptionMessageIsOrContains('Swoole HTTP Server has not been setup yet');
 
         // In test environment, Swoole server is not initialized
         $this->provider->getServer();

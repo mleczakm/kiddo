@@ -18,8 +18,8 @@ final class IncomingNotificationMailQueryReentrancyGuardDecoratorTest extends Te
 {
     public function testInvokeYieldsFromDecorated(): void
     {
-        $one = $this->createMock(MessageInterface::class);
-        $two = $this->createMock(MessageInterface::class);
+        $one = $this->createStub(MessageInterface::class);
+        $two = $this->createStub(MessageInterface::class);
 
         $decorated = new readonly class([$one, $two]) implements IncomingNotificationMailQuery {
             /**
@@ -43,7 +43,7 @@ final class IncomingNotificationMailQueryReentrancyGuardDecoratorTest extends Te
 
     public function testOverlappingInvocationYieldsNothingInsteadOfRacing(): void
     {
-        $message = $this->createMock(MessageInterface::class);
+        $message = $this->createStub(MessageInterface::class);
 
         $decorated = new class($message) implements IncomingNotificationMailQuery {
             public function __construct(
@@ -81,7 +81,7 @@ final class IncomingNotificationMailQueryReentrancyGuardDecoratorTest extends Te
 
     public function testRunningFlagResetsAfterExceptionSoLaterCallsAreNotSkipped(): void
     {
-        $message = $this->createMock(MessageInterface::class);
+        $message = $this->createStub(MessageInterface::class);
 
         $decorated = new class($message) implements IncomingNotificationMailQuery {
             private int $calls = 0;
@@ -106,7 +106,7 @@ final class IncomingNotificationMailQueryReentrancyGuardDecoratorTest extends Te
         $guard = $this->createGuard($decorated);
 
         $this->expectException(\RuntimeException::class);
-        $this->expectExceptionMessage('boom');
+        $this->expectExceptionMessageIsOrContains('boom');
 
         try {
             iterator_to_array($guard(), false);

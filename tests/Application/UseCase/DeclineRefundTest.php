@@ -184,7 +184,7 @@ final class DeclineRefundTest extends KernelTestCase
         static::assertNotNull($plainUserId);
 
         $this->expectException(\RuntimeException::class);
-        $this->expectExceptionMessage('not authorized');
+        $this->expectExceptionMessageIsOrContains('not authorized');
 
         ($this->declineRefund)($refundRequest->getId(), $plainUserId, null);
     }
@@ -201,7 +201,7 @@ final class DeclineRefundTest extends KernelTestCase
         ($this->declineRefund)($refundRequest->getId(), $adminId, 'First decision');
 
         $this->expectException(\RuntimeException::class);
-        $this->expectExceptionMessage('already been decided');
+        $this->expectExceptionMessageIsOrContains('already been decided');
 
         ($this->declineRefund)($refundRequest->getId(), $adminId, 'Second decision attempt');
     }

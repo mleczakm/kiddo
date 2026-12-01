@@ -7,6 +7,7 @@ namespace App\Tests\Infrastructure\EventSubscriber;
 use App\Infrastructure\EventSubscriber\SentryHttpMetricsSubscriber;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
 use SwooleBundle\Observability\Metrics\MetricsRecorderInterface;
 use Symfony\Component\HttpFoundation\Request;
@@ -22,14 +23,14 @@ class SentryHttpMetricsSubscriberTest extends TestCase
 
     private SentryHttpMetricsSubscriber $subscriber;
 
-    private HttpKernelInterface&MockObject $kernel;
+    private HttpKernelInterface&Stub $kernel;
 
     #[\Override]
     protected function setUp(): void
     {
         $this->metrics = $this->createMock(MetricsRecorderInterface::class);
         $this->subscriber = new SentryHttpMetricsSubscriber($this->metrics);
-        $this->kernel = $this->createMock(HttpKernelInterface::class);
+        $this->kernel = $this->createStub(HttpKernelInterface::class);
     }
 
     public function testOnKernelRequestTracksTotalForMainRequest(): void

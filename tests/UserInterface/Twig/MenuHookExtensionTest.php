@@ -23,10 +23,10 @@ final class MenuHookExtensionTest extends TestCase
     {
         $extension = new MenuHookExtension(
             $this->createMockRepository([]),
-            $this->createMock(PostRepositoryInterface::class),
-            $this->createMock(LessonMetadataRepositoryInterface::class),
-            $this->createMock(UrlGeneratorInterface::class),
-            $this->createMock(Security::class),
+            $this->createStub(PostRepositoryInterface::class),
+            $this->createStub(LessonMetadataRepositoryInterface::class),
+            $this->createStub(UrlGeneratorInterface::class),
+            $this->createStub(Security::class),
         );
 
         $links = $extension->linksFor('main_nav_extra');
@@ -39,10 +39,10 @@ final class MenuHookExtensionTest extends TestCase
         $mockLink = new MenuHookLink('main_nav_extra', 0, MenuHookLinkTarget::URL, 'https://example.com', 'Example');
         $extension = new MenuHookExtension(
             $this->createMockRepository([$mockLink]),
-            $this->createMock(PostRepositoryInterface::class),
-            $this->createMock(LessonMetadataRepositoryInterface::class),
-            $this->createMock(UrlGeneratorInterface::class),
-            $this->createMock(Security::class),
+            $this->createStub(PostRepositoryInterface::class),
+            $this->createStub(LessonMetadataRepositoryInterface::class),
+            $this->createStub(UrlGeneratorInterface::class),
+            $this->createStub(Security::class),
         );
 
         $links = $extension->linksFor('main_nav_extra');
@@ -65,9 +65,9 @@ final class MenuHookExtensionTest extends TestCase
         $extension = new MenuHookExtension(
             $this->createMockRepository([$mockLink]),
             $postRepository,
-            $this->createMock(LessonMetadataRepositoryInterface::class),
-            $this->createMock(UrlGeneratorInterface::class),
-            $this->createMock(Security::class),
+            $this->createStub(LessonMetadataRepositoryInterface::class),
+            $this->createStub(UrlGeneratorInterface::class),
+            $this->createStub(Security::class),
         );
 
         $links = $extension->linksFor('main_nav_extra');
@@ -93,10 +93,10 @@ final class MenuHookExtensionTest extends TestCase
 
         $extension = new MenuHookExtension(
             $this->createMockRepository([$mockLink]),
-            $this->createMock(PostRepositoryInterface::class),
+            $this->createStub(PostRepositoryInterface::class),
             $workshopRepository,
-            $this->createMock(UrlGeneratorInterface::class),
-            $this->createMock(Security::class),
+            $this->createStub(UrlGeneratorInterface::class),
+            $this->createStub(Security::class),
         );
 
         $links = $extension->linksFor('main_nav_extra');
@@ -112,19 +112,20 @@ final class MenuHookExtensionTest extends TestCase
 
         $postRepository = $this->createMock(PostRepositoryInterface::class);
         $postRepository
+            ->expects(static::atLeastOnce())
             ->method('findOnePublishedBySlug')
             ->with('staff-only-article', static::anything())
             ->willReturn($post);
 
         $security = $this->createMock(Security::class);
         $security->method('getUser')->willReturn(null);
-        $security->method('isGranted')->with('ROLE_HOST')->willReturn(false);
+        $security->expects(static::atLeastOnce())->method('isGranted')->with('ROLE_HOST')->willReturn(false);
 
         $extension = new MenuHookExtension(
             $this->createMockRepository([$mockLink]),
             $postRepository,
-            $this->createMock(LessonMetadataRepositoryInterface::class),
-            $this->createMock(UrlGeneratorInterface::class),
+            $this->createStub(LessonMetadataRepositoryInterface::class),
+            $this->createStub(UrlGeneratorInterface::class),
             $security,
         );
 
@@ -141,21 +142,22 @@ final class MenuHookExtensionTest extends TestCase
 
         $postRepository = $this->createMock(PostRepositoryInterface::class);
         $postRepository
+            ->expects(static::atLeastOnce())
             ->method('findOnePublishedBySlug')
             ->with('staff-only-article', static::anything())
             ->willReturn($post);
 
         $security = $this->createMock(Security::class);
         $security->method('getUser')->willReturn(new User('staff@example.test', 'Staff'));
-        $security->method('isGranted')->with('ROLE_HOST')->willReturn(true);
+        $security->expects(static::atLeastOnce())->method('isGranted')->with('ROLE_HOST')->willReturn(true);
 
-        $urlGenerator = $this->createMock(UrlGeneratorInterface::class);
+        $urlGenerator = $this->createStub(UrlGeneratorInterface::class);
         $urlGenerator->method('generate')->willReturn('https://kiddo.test/blog/staff-only-article');
 
         $extension = new MenuHookExtension(
             $this->createMockRepository([$mockLink]),
             $postRepository,
-            $this->createMock(LessonMetadataRepositoryInterface::class),
+            $this->createStub(LessonMetadataRepositoryInterface::class),
             $urlGenerator,
             $security,
         );
@@ -168,8 +170,8 @@ final class MenuHookExtensionTest extends TestCase
 
     private function createMockRepository(array $links): MenuHookLinkRepositoryInterface
     {
-        $repository = $this->createMock(MenuHookLinkRepositoryInterface::class);
-        $repository->expects(static::any())->method('findActiveForSlot')->willReturn($links);
+        $repository = $this->createStub(MenuHookLinkRepositoryInterface::class);
+        $repository->method('findActiveForSlot')->willReturn($links);
 
         return $repository;
     }

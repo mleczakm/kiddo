@@ -58,7 +58,7 @@ class PlatformBillingSubscriberTest extends KernelTestCase
         $payment = new Payment($user, Money::of('1000.00', 'PLN'));
 
         // Create event with payment as subject
-        $event = $this->createMock(Event::class);
+        $event = $this->createStub(Event::class);
         $event->method('getSubject')->willReturn($payment);
 
         // Call the subscriber
@@ -85,7 +85,7 @@ class PlatformBillingSubscriberTest extends KernelTestCase
         $this->entityManager->flush();
 
         // Create event with non-payment subject
-        $event = $this->createMock(Event::class);
+        $event = $this->createStub(Event::class);
         $event->method('getSubject')->willReturn(new \stdClass());
 
         // Call the subscriber

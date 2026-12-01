@@ -142,7 +142,7 @@ final class PlaceSingleReservationDynamicPricingTest extends KernelTestCase
         // dynamic_pricing is enabled globally (see config/packages/novaway_feature_flag.yaml),
         // but commerce_order_write defaults off - force both on for this one call, matching
         // PlaceSingleReservationOrderDualWriteTest's pattern.
-        $bothEnabled = $this->createMock(FeatureManager::class);
+        $bothEnabled = $this->createStub(FeatureManager::class);
         $bothEnabled->method('isEnabled')->willReturn(true);
 
         $container = self::getContainer();
@@ -178,7 +178,7 @@ final class PlaceSingleReservationDynamicPricingTest extends KernelTestCase
             $orderPlacementService,
             $shadowPricing,
             $priceQuoter,
-            $this->createMock(WaitlistEntryRepositoryInterface::class),
+            $this->createStub(WaitlistEntryRepositoryInterface::class),
             $bookingConsentManager,
             $stateMachines,
         );

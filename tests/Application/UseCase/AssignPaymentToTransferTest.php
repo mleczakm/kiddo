@@ -134,7 +134,7 @@ final class AssignPaymentToTransferTest extends KernelTestCase
         $this->em->flush();
 
         $this->expectException(\RuntimeException::class);
-        $this->expectExceptionMessage('already assigned');
+        $this->expectExceptionMessageIsOrContains('already assigned');
 
         ($this->assignPaymentToTransfer)($transferId, $otherPayment->getId());
     }
@@ -144,7 +144,7 @@ final class AssignPaymentToTransferTest extends KernelTestCase
         [$payment] = $this->createPendingPaymentAndUnmatchedTransfer('100.00', '100.00');
 
         $this->expectException(\InvalidArgumentException::class);
-        $this->expectExceptionMessage('Transfer 999999 not found');
+        $this->expectExceptionMessageIsOrContains('Transfer 999999 not found');
 
         ($this->assignPaymentToTransfer)(999_999, $payment->getId());
     }
@@ -156,7 +156,7 @@ final class AssignPaymentToTransferTest extends KernelTestCase
         static::assertNotNull($transferId);
 
         $this->expectException(\InvalidArgumentException::class);
-        $this->expectExceptionMessage('not found');
+        $this->expectExceptionMessageIsOrContains('not found');
 
         ($this->assignPaymentToTransfer)($transferId, new Ulid());
     }
@@ -170,7 +170,7 @@ final class AssignPaymentToTransferTest extends KernelTestCase
         static::assertNotNull($transferId);
 
         $this->expectException(\RuntimeException::class);
-        $this->expectExceptionMessage('pending payment');
+        $this->expectExceptionMessageIsOrContains('pending payment');
 
         ($this->assignPaymentToTransfer)($transferId, $payment->getId());
     }

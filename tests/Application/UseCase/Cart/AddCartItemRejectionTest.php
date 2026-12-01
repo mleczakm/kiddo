@@ -25,7 +25,7 @@ final class AddCartItemRejectionTest extends KernelTestCase
         $lesson = $this->persistLesson($em);
 
         $this->expectException(\InvalidArgumentException::class);
-        $this->expectExceptionMessage('not found for this customer');
+        $this->expectExceptionMessageIsOrContains('not found for this customer');
         $useCase(new Ulid(), (string) $lesson->getId(), TicketType::ONE_TIME->value, null, $this->idOf($user));
     }
 
@@ -58,7 +58,7 @@ final class AddCartItemRejectionTest extends KernelTestCase
         $cart = $this->persistCart($em, $user);
 
         $this->expectException(\InvalidArgumentException::class);
-        $this->expectExceptionMessage('Unsupported ticket type');
+        $this->expectExceptionMessageIsOrContains('Unsupported ticket type');
         $useCase($cart->id, (string) $lesson->getId(), 'no-such-ticket', null, $this->idOf($user));
     }
 
@@ -72,7 +72,7 @@ final class AddCartItemRejectionTest extends KernelTestCase
         $cart = $this->persistCart($em, $user);
 
         $this->expectException(\InvalidArgumentException::class);
-        $this->expectExceptionMessage('Participant');
+        $this->expectExceptionMessageIsOrContains('Participant');
         $useCase(
             $cart->id,
             (string) $lesson->getId(),
