@@ -115,8 +115,9 @@ final class IncomingNotificationMailQueryReentrancyGuardDecoratorTest extends Te
         }
     }
 
-    private function createGuard(IncomingNotificationMailQuery $decorated): IncomingNotificationMailQueryReentrancyGuardDecorator
-    {
+    private function createGuard(
+        IncomingNotificationMailQuery $decorated,
+    ): IncomingNotificationMailQueryReentrancyGuardDecorator {
         return new IncomingNotificationMailQueryReentrancyGuardDecorator(
             $decorated,
             new LockFactory(new InMemoryStore()),

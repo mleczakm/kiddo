@@ -125,11 +125,9 @@ final class OrderPlacementService
             $basePriceMinor = $item->quote->basePriceMinor ?? $finalPriceMinor;
             $subtotalMinor += $basePriceMinor;
 
-            if (!$options->writeOrder) {
-                continue;
+            if ($options->writeOrder) {
+                $orderLines[] = $this->orderLines->create($orderId, $item, $booking, $currency);
             }
-
-            $orderLines[] = $this->orderLines->create($orderId, $item, $booking, $currency);
         }
 
         $order = null;

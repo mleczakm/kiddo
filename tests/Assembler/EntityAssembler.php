@@ -19,9 +19,7 @@ abstract class EntityAssembler implements \IteratorAggregate
 
     final public static function new(): static
     {
-        $class = static::class;
-        /** @var static $instance */
-        return new $class();
+        return new static();
     }
 
     /**

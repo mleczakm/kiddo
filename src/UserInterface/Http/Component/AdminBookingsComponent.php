@@ -624,6 +624,7 @@ class AdminBookingsComponent extends AbstractController
      * Get selected lessons data
      * @return Lesson[]
      * @throws \UnexpectedValueException
+     * @throws \Symfony\Component\Uid\Exception\InvalidArgumentException
      */
     public function getSelectedLessons(): array
     {

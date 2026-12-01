@@ -53,6 +53,8 @@ readonly class DailyLessonsReminderHandler
      * @throws \Symfony\Component\Messenger\Exception\ExceptionInterface
      * @throws \Brick\Money\Exception\ContextException
      * @throws \Brick\Money\Exception\UnknownCurrencyException
+     * @throws \Brick\Math\Exception\MathException
+     * @throws \Brick\Money\Exception\MoneyMismatchException
      */
     public function __invoke(DailyLessonsReminder $command): void
     {

@@ -28,6 +28,7 @@ final readonly class IncomingNotificationMailQueryReentrancyGuardDecorator imple
      * @return iterable<MessageInterface>
      * @throws \Symfony\Component\Lock\Exception\LockAcquiringException
      * @throws \Symfony\Component\Lock\Exception\LockConflictedException
+     * @throws \Symfony\Component\Lock\Exception\LockReleasingException
      */
     #[\Override]
     public function __invoke(): iterable

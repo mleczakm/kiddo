@@ -87,7 +87,9 @@ final class SeedDemoDataCommandTest extends KernelTestCase
             static fn(Booking $booking): string => $booking->getStatus(),
             $demoBookings,
         ));
-        static::assertTrue(array_any($demoBookings, static fn(Booking $booking): bool => $booking->hasBeenRescheduled()));
+        static::assertTrue(array_any($demoBookings, static fn(
+            Booking $booking,
+        ): bool => $booking->hasBeenRescheduled()));
 
         // At least one lesson carries several inactive reservations at once, so
         // the "N nieaktywnych rezerwacji" disclosure has something to show.

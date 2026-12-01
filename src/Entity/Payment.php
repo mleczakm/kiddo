@@ -421,7 +421,9 @@ class Payment
              * @throws \Brick\Math\Exception\MathException
              * @throws \Brick\Money\Exception\ContextException
              */
-            static fn(Transfer $transfer): Money => TransferMoneyParser::transferMoneyStringToMoneyObject($transfer->amount),
+            static fn(
+                Transfer $transfer,
+            ): Money => TransferMoneyParser::transferMoneyStringToMoneyObject($transfer->amount),
         )->reduce(
             /**
              * @throws \Brick\Math\Exception\MathException
