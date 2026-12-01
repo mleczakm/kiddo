@@ -21,10 +21,10 @@ final class KiddoMcpServerTest extends KernelTestCase
     {
         self::bootKernel();
         // Building the server runs loaders (including KiddoChatToolLoader).
-        static::getContainer()->get('mcp.server');
+        static::getContainer()->get('mcp.server.kiddo');
 
         /** @var RegistryInterface $registry */
-        $registry = static::getContainer()->get('mcp.registry');
+        $registry = static::getContainer()->get('mcp.server.kiddo.registry');
         /** @var list<Tool> $tools */
         $tools = [...$registry->getTools()->references];
         $names = array_map(static fn(Tool $tool): string => $tool->name, $tools);

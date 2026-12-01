@@ -127,7 +127,7 @@ final class McpAuthSubscriberTest extends TestCase
     private function createRequestEvent(McpAuthSubscriber $_subscriber, array $headers): RequestEvent
     {
         $request = Request::create('/api/mcp', 'POST');
-        $request->attributes->set('_route', '_mcp_endpoint');
+        $request->attributes->set('_route', '_mcp_endpoint_kiddo');
         foreach ($headers as $name => $value) {
             $request->headers->set($name, $value);
         }

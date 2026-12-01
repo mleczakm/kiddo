@@ -80,9 +80,12 @@ final class ChatToolsApiTest extends WebTestCase
 
         self::assertResponseIsSuccessful();
         static::assertNotEmpty($client->getResponse()->headers->get('Mcp-Session-Id'));
-        /** @var array{result: array{serverInfo: array{name: string}}} $payload */
+        /** @var array{result: array{serverInfo: array{name: string}, protocolVersion: string, capabilities: array<string, mixed>}} $payload */
         $payload = json_decode((string) $client->getResponse()->getContent(), true, 512, JSON_THROW_ON_ERROR);
         static::assertSame('kiddo', $payload['result']['serverInfo']['name']);
+        static::assertSame('2025-03-26', $payload['result']['protocolVersion']);
+        // Advertising prompts/resources made ElevenLabs call endpoints that hang the Swoole worker.
+        static::assertSame(['tools'], array_keys($payload['result']['capabilities']));
     }
 
     public function testGuestTokenCanListPublicToolsButNotUserProfile(): void

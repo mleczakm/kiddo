@@ -40,7 +40,7 @@ final readonly class McpAuthSubscriber implements EventSubscriberInterface
         }
 
         $request = $event->getRequest();
-        if ($request->attributes->get('_route') !== '_mcp_endpoint') {
+        if ($request->attributes->get('_route') !== '_mcp_endpoint_kiddo') {
             return;
         }
 

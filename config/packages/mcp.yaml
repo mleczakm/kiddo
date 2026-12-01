@@ -1,10 +1,10 @@
-mcp:
-    app: kiddo
-    version: '1.0.0'
-    description: 'Kiddo workshop booking tools for parents and admins'
-    # ElevenLabs (and some MCP clients) ignore tools/list nextCursor — return everything in one page.
-    pagination_limit: 1000
-    instructions: |
+# The bundle no longer exposes the server identity as %mcp.*% parameters (one config per
+# server since mcp-bundle 0.13); KiddoInitializeHandler reads these instead.
+parameters:
+    kiddo.mcp.name: kiddo
+    kiddo.mcp.version: '1.0.0'
+    kiddo.mcp.description: 'Kiddo workshop booking tools for parents and admins'
+    kiddo.mcp.instructions: |
         Use Kiddo tools for lesson discovery, bookings, payments, and admin ops.
         Guests: only user.list_upcoming_lessons and user.get_lesson; ask them to /login to book.
         Logged-in parents: never ask for name/email/phone already on the account — use user.me and user.list_children.
@@ -16,15 +16,30 @@ mcp:
         Lesson full (available_spots = 0) and caller is logged in: offer user.join_waitlist. An offered seat must be booked with user.create_booking within ~60 minutes or it passes to the next person.
         Staff ("jak zrobić X w panelu", "gdzie ustawię Y", "jak działa Z"): search the knowledge base with staff.search_help, then staff.get_help_article for the full text. Do not guess panel behaviour. Needs a chat token with ROLE_HOST/ROLE_ADMIN and only returns articles that role may see.
         Admin tools require a chat token with ROLE_ADMIN.
-    client_transports:
-        stdio: true
-        http: true
-    http:
-        # Public URL for ElevenLabs custom MCP server
-        path: /api/mcp
-        # Allow non-localhost hosts (production / tunnels). Set concrete hosts in env-specific overrides if needed.
-        allowed_hosts: false
-        session:
-            # Default pool `cache.mcp.sessions` is a PSR-16 wrapper around cache.app
-            store: cache
-            ttl: 3600
+
+mcp:
+    servers:
+        kiddo:
+            name: '%kiddo.mcp.name%'
+            version: '%kiddo.mcp.version%'
+            description: '%kiddo.mcp.description%'
+            instructions: '%kiddo.mcp.instructions%'
+            # ElevenLabs (and some MCP clients) ignore tools/list nextCursor — return everything in one page.
+            pagination_limit: 1000
+            transports:
+                stdio: true
+                http: true
+            http:
+                # Public URL for ElevenLabs custom MCP server (also replaced by KiddoMcpController,
+                # registered as mcp.server.kiddo.controller in services.yaml)
+                path: /api/mcp
+                # Allow non-localhost hosts (production / tunnels). Set concrete hosts in env-specific overrides if needed.
+                allowed_hosts: false
+            session:
+                # Default pool `cache.mcp.sessions` is a PSR-16 wrapper around cache.app
+                store: cache
+                ttl: 3600
+            # Tools are registered by KiddoChatToolLoader (an mcp.loader), not as #[McpTool]
+            # elements; the bundle still requires the server to declare what it exposes.
+            registry:
+                tools: ['*']

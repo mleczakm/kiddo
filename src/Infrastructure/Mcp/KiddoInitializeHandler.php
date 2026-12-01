@@ -26,13 +26,13 @@ use Symfony\Component\DependencyInjection\Attribute\Autowire;
 final readonly class KiddoInitializeHandler implements RequestHandlerInterface
 {
     public function __construct(
-        #[Autowire('%mcp.app%')]
+        #[Autowire('%kiddo.mcp.name%')]
         private string $app,
-        #[Autowire('%mcp.version%')]
+        #[Autowire('%kiddo.mcp.version%')]
         private string $version,
-        #[Autowire('%mcp.description%')]
+        #[Autowire('%kiddo.mcp.description%')]
         private ?string $description,
-        #[Autowire('%mcp.instructions%')]
+        #[Autowire('%kiddo.mcp.instructions%')]
         private ?string $instructions,
     ) {}
 
@@ -67,7 +67,15 @@ final readonly class KiddoInitializeHandler implements RequestHandlerInterface
                 // suspend a Fiber and push the POST onto the SSE streaming path,
                 // which hangs the single Swoole HTTP worker until the client's
                 // 30s tool timeout fires.
-                new ServerCapabilities(tools: true, toolsListChanged: true),
+                // Spell the others out: mcp/sdk 0.9 defaults resources and prompts to true.
+                new ServerCapabilities(
+                    tools: true,
+                    toolsListChanged: true,
+                    resources: false,
+                    prompts: false,
+                    logging: false,
+                    completions: false,
+                ),
                 new Implementation($this->app, $this->version, $this->description),
                 $this->instructions,
                 null,

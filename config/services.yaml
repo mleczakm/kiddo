@@ -338,13 +338,13 @@ services:
       - '@mcp.psr_http_factory'
       - '@mcp.psr17_factory'
       - '@mcp.psr17_factory'
-      - '@mcp.middleware_factory'
+      - '@mcp.server.kiddo.middleware_factory'
 
-  mcp.server.controller:
+  mcp.server.kiddo.controller:
     class: App\Infrastructure\Mcp\KiddoMcpController
     public: true
     arguments:
-      - '@mcp.server'
+      - '@mcp.server.kiddo'
       - '@mcp.http_foundation_factory'
       - '@App\Infrastructure\Mcp\McpHttpTransportFactory'
       - '@logger'

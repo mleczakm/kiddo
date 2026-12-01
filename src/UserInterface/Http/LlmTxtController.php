@@ -20,7 +20,7 @@ final class LlmTxtController extends AbstractController
     #[Route('/llm.txt', name: 'app_llm_txt', methods: ['GET'])]
     public function index(UrlGeneratorInterface $urlGenerator): Response
     {
-        $mcpUrl = $urlGenerator->generate('_mcp_endpoint', [], UrlGeneratorInterface::ABSOLUTE_URL);
+        $mcpUrl = $urlGenerator->generate('_mcp_endpoint_kiddo', [], UrlGeneratorInterface::ABSOLUTE_URL);
 
         $content = implode("\n\n", [
             $this->overview($mcpUrl),
