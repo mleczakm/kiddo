@@ -20,4 +20,13 @@ class EntityManagerResetterTest extends TestCase
         $resetter = new EntityManagerResetter($em);
         $resetter->reset();
     }
+
+    public function testKernelTerminateClosesEntityManager(): void
+    {
+        $em = $this->createMock(EntityManagerInterface::class);
+        $em->expects($this->once())->method('close');
+
+        $resetter = new EntityManagerResetter($em);
+        $resetter->onKernelTerminate();
+    }
 }

@@ -82,7 +82,8 @@ final class RegisterUserTest extends WebTestCase
             ], action: 'save');
             static::fail('Registration without required legal acceptance should fail validation.');
         } catch (UnprocessableEntityHttpException $exception) {
-            static::assertSame('Form validation failed in component.', $exception->getMessage());
+            static::assertStringStartsWith('Form validation failed:', $exception->getMessage());
+            static::assertStringContainsString('form.acceptTerms:', $exception->getMessage());
         }
 
         static::assertNull($this->findUserByEmail('missing.consent@example.com'));

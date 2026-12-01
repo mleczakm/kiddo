@@ -8,7 +8,7 @@ use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\DependencyInjection\ServicesResetterInterface;
 use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
 
-#[AsEventListener(event: 'kernel.terminate', method: 'reset')]
+#[AsEventListener(event: 'kernel.terminate', method: 'onKernelTerminate')]
 final class EntityManagerResetter implements ServicesResetterInterface
 {
     public function __construct(
@@ -16,8 +16,13 @@ final class EntityManagerResetter implements ServicesResetterInterface
     ) {}
 
     #[\Override]
-    public function reset(): void
+    public function reset(bool $shutdown = false): void
     {
         $this->entityManager->close();
+    }
+
+    public function onKernelTerminate(): void
+    {
+        $this->reset();
     }
 }
