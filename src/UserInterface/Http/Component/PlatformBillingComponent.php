@@ -55,6 +55,7 @@ class PlatformBillingComponent extends AbstractController
      * @throws \Brick\Money\Exception\MoneyMismatchException
      * @throws \InvalidArgumentException
      * @throws \Brick\Money\Exception\UnknownCurrencyException
+     * @throws \Brick\Money\Exception\ContextException
      */
     public function getSummary(): PlatformBillingSummary
     {
@@ -80,6 +81,7 @@ class PlatformBillingComponent extends AbstractController
      * @throws \Brick\Money\Exception\MoneyMismatchException
      * @throws \InvalidArgumentException
      * @throws \Brick\Money\Exception\UnknownCurrencyException
+     * @throws \Brick\Money\Exception\ContextException
      */
     public function getCurrentDue(): float
     {
@@ -125,6 +127,7 @@ class PlatformBillingComponent extends AbstractController
      * @throws \Symfony\Component\Form\Exception\LogicException
      * @throws \Symfony\Component\Form\Exception\RuntimeException
      * @throws \Symfony\Component\Security\Core\Exception\AccessDeniedException
+     * @throws \Brick\Math\Exception\MathException
      */
     #[LiveAction]
     public function processPayment(): void

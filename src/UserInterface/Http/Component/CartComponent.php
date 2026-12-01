@@ -108,6 +108,8 @@ final class CartComponent extends AbstractController
      * @throws \Brick\Math\Exception\RoundingNecessaryException
      * @throws \Brick\Money\Exception\UnknownCurrencyException
      * @throws \LogicException
+     * @throws \Brick\Math\Exception\MathException
+     * @throws \Brick\Money\Exception\ContextException
      */
     public function getItems(): array
     {
@@ -145,6 +147,8 @@ final class CartComponent extends AbstractController
      * @throws \Brick\Math\Exception\RoundingNecessaryException
      * @throws \Brick\Money\Exception\UnknownCurrencyException
      * @throws \LogicException
+     * @throws \Brick\Math\Exception\MathException
+     * @throws \Brick\Money\Exception\ContextException
      */
     public function getItemCount(): int
     {
@@ -156,6 +160,7 @@ final class CartComponent extends AbstractController
      * @throws \Brick\Money\Exception\MoneyMismatchException
      * @throws \Brick\Money\Exception\UnknownCurrencyException
      * @throws \LogicException
+     * @throws \Brick\Money\Exception\ContextException
      */
     public function getTotal(): Money
     {
@@ -347,6 +352,8 @@ final class CartComponent extends AbstractController
      * @throws \Brick\Math\Exception\NumberFormatException
      * @throws \Brick\Math\Exception\RoundingNecessaryException
      * @throws \Brick\Money\Exception\UnknownCurrencyException
+     * @throws \Brick\Math\Exception\MathException
+     * @throws \Brick\Money\Exception\ContextException
      */
     public function getConfirmedTotal(): ?Money
     {

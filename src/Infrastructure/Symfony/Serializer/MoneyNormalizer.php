@@ -15,6 +15,8 @@ class MoneyNormalizer implements DenormalizerInterface, NormalizerInterface
      * @throws \Brick\Math\Exception\RoundingNecessaryException
      * @throws \Brick\Money\Exception\UnknownCurrencyException
      * @throws \InvalidArgumentException
+     * @throws \Brick\Math\Exception\MathException
+     * @throws \Brick\Money\Exception\ContextException
      */
     #[\Override]
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed

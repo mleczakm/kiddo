@@ -32,6 +32,9 @@ final readonly class SearchResultHydrator
      * @throws \Brick\Math\Exception\RoundingNecessaryException
      * @throws \Brick\Money\Exception\UnknownCurrencyException
      * @throws \InvalidArgumentException
+     * @throws \Brick\Math\Exception\MathException
+     * @throws \Brick\Money\Exception\ContextException
+     * @throws \RuntimeException
      */
     public function hydrate(array $references): array
     {
@@ -141,6 +144,9 @@ final readonly class SearchResultHydrator
      * @throws \Brick\Math\Exception\RoundingNecessaryException
      * @throws \Brick\Money\Exception\UnknownCurrencyException
      * @throws \InvalidArgumentException
+     * @throws \Brick\Math\Exception\MathException
+     * @throws \Brick\Money\Exception\ContextException
+     * @throws \RuntimeException
      */
     private function buildSubtitle(SearchType $type, array $row): string
     {

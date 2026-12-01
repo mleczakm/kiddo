@@ -19,6 +19,7 @@ class PlatformFeeCalculator
      * The 2% commission a single payment adds to the platform fee.
      *
      * @throws \Brick\Math\Exception\MathException
+     * @throws \Brick\Money\Exception\ContextException
      */
     public function commissionOn(Money $paymentAmount): Money
     {
@@ -34,6 +35,8 @@ class PlatformFeeCalculator
      * @throws \Brick\Math\Exception\MathException
      * @throws \Brick\Money\Exception\MoneyMismatchException
      * @throws \InvalidArgumentException
+     * @throws \Brick\Money\Exception\ContextException
+     * @throws \Brick\Money\Exception\UnknownCurrencyException
      */
     public function getFeeForMonth(\DateTimeImmutable $monthStart): Money
     {

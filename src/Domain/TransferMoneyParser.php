@@ -12,6 +12,8 @@ class TransferMoneyParser
      * @throws \Brick\Math\Exception\NumberFormatException
      * @throws \Brick\Math\Exception\RoundingNecessaryException
      * @throws \Brick\Money\Exception\UnknownCurrencyException
+     * @throws \Brick\Math\Exception\MathException
+     * @throws \Brick\Money\Exception\ContextException
      */
     public static function transferMoneyStringToMoneyObject(string $amount): Money
     {

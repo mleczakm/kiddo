@@ -27,6 +27,8 @@ final readonly class TransferReviewThresholdProvider
      * @throws \Brick\Math\Exception\NumberFormatException
      * @throws \Brick\Math\Exception\RoundingNecessaryException
      * @throws \Brick\Money\Exception\UnknownCurrencyException
+     * @throws \Brick\Math\Exception\MathException
+     * @throws \Brick\Money\Exception\ContextException
      */
     public function get(): Money
     {

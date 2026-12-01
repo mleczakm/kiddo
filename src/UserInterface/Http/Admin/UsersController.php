@@ -23,7 +23,9 @@ final class UsersController extends AbstractController
 
     /**
      * @throws \Brick\Math\Exception\MathException
+     * @throws \Brick\Money\Exception\ContextException
      * @throws \Brick\Money\Exception\MoneyMismatchException
+     * @throws \Brick\Money\Exception\UnknownCurrencyException
      */
     #[IsGranted('ROLE_MANAGE_USERS')]
     #[Route('/admin/uzytkownicy/{id}', name: 'app_admin_user_view', requirements: [

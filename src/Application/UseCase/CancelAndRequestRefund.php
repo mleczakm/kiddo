@@ -40,6 +40,7 @@ final readonly class CancelAndRequestRefund
      * @throws \Doctrine\ORM\Exception\ORMException
      * @throws \Doctrine\ORM\OptimisticLockException
      * @throws \Doctrine\ORM\TransactionRequiredException
+     * @throws \Brick\Math\Exception\MathException
      */
     public function __invoke(Ulid $bookingId, Ulid $lessonId, int $actingUserId, ?string $reason): void
     {

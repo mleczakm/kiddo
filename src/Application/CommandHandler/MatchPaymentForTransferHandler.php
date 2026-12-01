@@ -24,6 +24,7 @@ final readonly class MatchPaymentForTransferHandler
      * @throws \Brick\Money\Exception\MoneyMismatchException
      * @throws \Symfony\Component\Messenger\Exception\ExceptionInterface
      * @throws \Brick\Money\Exception\UnknownCurrencyException
+     * @throws \Brick\Money\Exception\ContextException
      */
     public function __invoke(MatchPaymentForTransfer $command): void
     {

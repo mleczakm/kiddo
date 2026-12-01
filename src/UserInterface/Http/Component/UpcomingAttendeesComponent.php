@@ -578,6 +578,7 @@ final class UpcomingAttendeesComponent extends AbstractController
      * @throws \Brick\Money\Exception\UnknownCurrencyException
      * @throws \RuntimeException
      * @throws \Random\RandomException
+     * @throws \Brick\Math\Exception\MathException
      */
     #[LiveAction]
     public function payForBooking(#[LiveArg] string $bookingId, #[LiveArg] string $lessonId): void
@@ -632,6 +633,8 @@ final class UpcomingAttendeesComponent extends AbstractController
      * @throws \Brick\Math\Exception\NumberFormatException
      * @throws \Brick\Math\Exception\RoundingNecessaryException
      * @throws \Brick\Money\Exception\UnknownCurrencyException
+     * @throws \Brick\Math\Exception\MathException
+     * @throws \Brick\Money\Exception\ContextException
      */
     private function ensureBookingPayment(Booking $booking, Lesson $lesson): Payment
     {

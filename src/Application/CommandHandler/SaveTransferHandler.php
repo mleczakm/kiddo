@@ -29,6 +29,7 @@ final readonly class SaveTransferHandler
      * @throws \Brick\Money\Exception\MoneyMismatchException
      * @throws \Brick\Money\Exception\UnknownCurrencyException
      * @throws \Symfony\Component\Messenger\Exception\ExceptionInterface
+     * @throws \Brick\Money\Exception\ContextException
      */
     public function __invoke(SaveTransfer $command): void
     {

@@ -24,6 +24,7 @@ class RefundLessonBookingHandler
      * @throws \RuntimeException
      * @throws \Doctrine\ORM\Exception\ORMException
      * @throws \Doctrine\ORM\OptimisticLockException
+     * @throws \Brick\Math\Exception\MathException
      */
     public function __invoke(RefundLessonBooking $command): void
     {

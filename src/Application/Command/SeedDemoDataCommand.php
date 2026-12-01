@@ -87,6 +87,8 @@ final class SeedDemoDataCommand extends Command
      * @throws \libphonenumber\NumberParseException
      * @throws \InvalidArgumentException
      * @throws \OutOfBoundsException
+     * @throws \Brick\Math\Exception\MathException
+     * @throws \Brick\Money\Exception\ContextException
      */
     #[\Override]
     protected function execute(InputInterface $input, OutputInterface $output): int
@@ -188,6 +190,8 @@ final class SeedDemoDataCommand extends Command
      * @throws \Brick\Math\Exception\NumberFormatException
      * @throws \Brick\Math\Exception\RoundingNecessaryException
      * @throws \Brick\Money\Exception\UnknownCurrencyException
+     * @throws \Brick\Math\Exception\MathException
+     * @throws \Brick\Money\Exception\ContextException
      */
     private function createLessons(\DateTimeImmutable $now, User $host): array
     {
@@ -297,6 +301,8 @@ final class SeedDemoDataCommand extends Command
      * @throws \Brick\Money\Exception\UnknownCurrencyException
      * @throws \InvalidArgumentException
      * @throws \OutOfBoundsException
+     * @throws \Brick\Math\Exception\MathException
+     * @throws \Brick\Money\Exception\ContextException
      */
     private function createBookings(
         \DateTimeImmutable $now,
@@ -397,6 +403,8 @@ final class SeedDemoDataCommand extends Command
      * @throws \Brick\Money\Exception\UnknownCurrencyException
      * @throws \InvalidArgumentException
      * @throws \OutOfBoundsException
+     * @throws \Brick\Math\Exception\MathException
+     * @throws \Brick\Money\Exception\ContextException
      */
     private function createManyInactiveReservations(
         \DateTimeImmutable $now,
@@ -466,6 +474,8 @@ final class SeedDemoDataCommand extends Command
      * @throws \Brick\Math\Exception\RoundingNecessaryException
      * @throws \Brick\Money\Exception\UnknownCurrencyException
      * @throws \InvalidArgumentException
+     * @throws \Brick\Math\Exception\MathException
+     * @throws \Brick\Money\Exception\ContextException
      */
     private function createCancelledBookings(
         \DateTimeImmutable $now,
@@ -510,6 +520,8 @@ final class SeedDemoDataCommand extends Command
      * @throws \Brick\Math\Exception\RoundingNecessaryException
      * @throws \Brick\Money\Exception\UnknownCurrencyException
      * @throws \InvalidArgumentException
+     * @throws \Brick\Math\Exception\MathException
+     * @throws \Brick\Money\Exception\ContextException
      */
     private function createPaidBookings(\DateTimeImmutable $now, array $parents, array $children, array $weekly): array
     {
@@ -596,6 +608,8 @@ final class SeedDemoDataCommand extends Command
      * @throws \Brick\Math\Exception\RoundingNecessaryException
      * @throws \Brick\Money\Exception\UnknownCurrencyException
      * @throws \InvalidArgumentException
+     * @throws \Brick\Math\Exception\MathException
+     * @throws \Brick\Money\Exception\ContextException
      */
     private function payment(User $user, string $amount, PaymentMethod $method, string $status): Payment
     {

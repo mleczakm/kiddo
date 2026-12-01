@@ -54,6 +54,7 @@ class PlatformBillingService
      * @throws \Brick\Math\Exception\RoundingNecessaryException
      * @throws \Brick\Money\Exception\MoneyMismatchException
      * @throws \Brick\Money\Exception\UnknownCurrencyException
+     * @throws \Brick\Money\Exception\ContextException
      */
     public function addCommissionToCurrentDue(Money $paymentAmount): void
     {
@@ -132,6 +133,8 @@ class PlatformBillingService
      * @throws \Brick\Math\Exception\NumberFormatException
      * @throws \Brick\Math\Exception\RoundingNecessaryException
      * @throws \Brick\Money\Exception\UnknownCurrencyException
+     * @throws \Brick\Math\Exception\MathException
+     * @throws \Brick\Money\Exception\ContextException
      */
     public function getCurrentDue(): Money
     {
@@ -142,6 +145,8 @@ class PlatformBillingService
      * @throws \Brick\Math\Exception\NumberFormatException
      * @throws \Brick\Math\Exception\RoundingNecessaryException
      * @throws \Brick\Money\Exception\UnknownCurrencyException
+     * @throws \Brick\Math\Exception\MathException
+     * @throws \Brick\Money\Exception\ContextException
      */
     public function getPastDue(): Money
     {
@@ -152,6 +157,7 @@ class PlatformBillingService
      * @throws \Brick\Math\Exception\MathException
      * @throws \Brick\Money\Exception\MoneyMismatchException
      * @throws \Brick\Money\Exception\UnknownCurrencyException
+     * @throws \Brick\Money\Exception\ContextException
      */
     public function hasPastDue(): bool
     {

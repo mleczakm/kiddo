@@ -39,6 +39,7 @@ final readonly class ActivityLogWorkflowSubscriber implements EventSubscriberInt
      * @throws \Symfony\Component\Routing\Exception\InvalidParameterException
      * @throws \Symfony\Component\Routing\Exception\MissingMandatoryParametersException
      * @throws \Symfony\Component\Routing\Exception\RouteNotFoundException
+     * @throws \RuntimeException
      */
     public function onPaymentPaid(Event $event): void
     {

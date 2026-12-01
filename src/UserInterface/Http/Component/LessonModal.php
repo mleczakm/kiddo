@@ -211,6 +211,8 @@ class LessonModal extends AbstractController
      * @throws \Brick\Math\Exception\NumberFormatException
      * @throws \Brick\Math\Exception\RoundingNecessaryException
      * @throws \Brick\Money\Exception\UnknownCurrencyException
+     * @throws \Brick\Math\Exception\MathException
+     * @throws \Brick\Money\Exception\ContextException
      */
     public function getQuotedPrice(): ?Money
     {
@@ -637,6 +639,7 @@ class LessonModal extends AbstractController
      * @throws \RuntimeException
      * @throws \Random\RandomException
      * @throws \InvalidArgumentException
+     * @throws \Brick\Math\Exception\MathException
      */
     private function reserveWithPayment(Lesson $lesson, User $user, string $selectedTicketType): void
     {
@@ -790,6 +793,8 @@ class LessonModal extends AbstractController
      * @throws \Brick\Math\Exception\NumberFormatException
      * @throws \Brick\Math\Exception\RoundingNecessaryException
      * @throws \Brick\Money\Exception\UnknownCurrencyException
+     * @throws \Brick\Math\Exception\MathException
+     * @throws \Brick\Money\Exception\ContextException
      */
     public function getPaymentAmount(): ?Money
     {

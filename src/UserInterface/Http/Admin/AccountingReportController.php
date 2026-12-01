@@ -15,7 +15,9 @@ final class AccountingReportController extends AbstractController
 {
     /**
      * @throws \Brick\Math\Exception\MathException
+     * @throws \Brick\Money\Exception\ContextException
      * @throws \Brick\Money\Exception\MoneyMismatchException
+     * @throws \Brick\Money\Exception\UnknownCurrencyException
      * @throws \InvalidArgumentException
      */
     #[IsGranted(AccountingReportVoter::VIEW)]

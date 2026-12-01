@@ -7,6 +7,7 @@ namespace App\Application\Accounting;
 use App\Application\Repository\PaymentRepositoryInterface;
 use App\Entity\Booking;
 use Brick\Money\Money;
+use Brick\Money\SplitMode;
 
 final readonly class MonthlyAccountingReportBuilder
 {
@@ -18,6 +19,8 @@ final readonly class MonthlyAccountingReportBuilder
      * @throws \Brick\Math\Exception\MathException
      * @throws \Brick\Money\Exception\MoneyMismatchException
      * @throws \InvalidArgumentException
+     * @throws \Brick\Money\Exception\ContextException
+     * @throws \Brick\Money\Exception\UnknownCurrencyException
      */
     public function build(\DateTimeImmutable $anyDayOfMonth): MonthlyAccountingReport
     {
@@ -47,9 +50,9 @@ final readonly class MonthlyAccountingReportBuilder
                 continue;
             }
 
-            // Money::split() hands out the rounding remainder, so the shares
-            // always add up to the payment amount exactly.
-            $shares = $payment->getAmount()->split(count($lessons));
+            // SplitMode::ToFirst hands the rounding remainder to the first
+            // shares, so they always add up to the payment amount exactly.
+            $shares = $payment->getAmount()->split(count($lessons), SplitMode::ToFirst);
             foreach (array_values($lessons) as $index => $lesson) {
                 $key = (string) $lesson->getId();
                 $existing = $perLesson[$key] ?? null;

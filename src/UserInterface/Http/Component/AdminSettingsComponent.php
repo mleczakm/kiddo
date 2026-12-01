@@ -64,6 +64,7 @@ class AdminSettingsComponent extends AbstractController
     /**
      * @throws \Brick\Math\Exception\MathException
      * @throws \Brick\Money\Exception\UnknownCurrencyException
+     * @throws \Brick\Money\Exception\ContextException
      */
     public function mount(): void
     {

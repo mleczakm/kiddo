@@ -768,6 +768,7 @@ class WorkshopEditorComponent extends AbstractController
      * @throws \Doctrine\ORM\Exception\ORMException
      * @throws \Doctrine\ORM\OptimisticLockException
      * @throws \Symfony\Component\Messenger\Exception\ExceptionInterface
+     * @throws \Brick\Math\Exception\MathException
      */
     #[LiveAction]
     public function save(Request $request): void
@@ -1264,6 +1265,8 @@ class WorkshopEditorComponent extends AbstractController
      * @throws \Brick\Math\Exception\RoundingNecessaryException
      * @throws \Brick\Money\Exception\UnknownCurrencyException
      * @throws \InvalidArgumentException
+     * @throws \Brick\Math\Exception\MathException
+     * @throws \Brick\Money\Exception\ContextException
      */
     private function buildTicketOptions(): array
     {

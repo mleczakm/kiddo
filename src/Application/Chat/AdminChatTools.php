@@ -738,6 +738,7 @@ final readonly class AdminChatTools implements ChatToolProviderInterface
      * @throws \LogicException
      * @throws \RuntimeException
      * @throws \Random\RandomException
+     * @throws \Brick\Math\Exception\MathException
      */
     #[\Override]
     public function call(string $name, ChatActor $actor, array $arguments): ToolResult
@@ -1054,6 +1055,8 @@ final readonly class AdminChatTools implements ChatToolProviderInterface
      * @throws \Brick\Money\Exception\UnknownCurrencyException
      * @throws \Symfony\Component\Uid\Exception\InvalidArgumentException
      * @throws \InvalidArgumentException
+     * @throws \Brick\Math\Exception\MathException
+     * @throws \Brick\Money\Exception\ContextException
      */
     private function markBookingPaid(ToolArguments $args): ToolResult
     {
@@ -1325,6 +1328,8 @@ final readonly class AdminChatTools implements ChatToolProviderInterface
      * @throws \Symfony\Component\Uid\Exception\InvalidArgumentException
      * @throws \ValueError
      * @throws \InvalidArgumentException
+     * @throws \Brick\Math\Exception\MathException
+     * @throws \Brick\Money\Exception\ContextException
      */
     private function updateSeries(ToolArguments $args): ToolResult
     {

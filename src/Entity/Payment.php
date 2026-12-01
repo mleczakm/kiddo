@@ -398,6 +398,7 @@ class Payment
      * @throws \Brick\Math\Exception\MathException
      * @throws \Brick\Money\Exception\MoneyMismatchException
      * @throws \Brick\Money\Exception\UnknownCurrencyException
+     * @throws \Brick\Money\Exception\ContextException
      */
     public function isPaid(): bool
     {
@@ -408,6 +409,7 @@ class Payment
      * @throws \Brick\Math\Exception\MathException
      * @throws \Brick\Money\Exception\MoneyMismatchException
      * @throws \Brick\Money\Exception\UnknownCurrencyException
+     * @throws \Brick\Money\Exception\ContextException
      */
     public function getAmountPaid(): Money
     {
@@ -416,12 +418,15 @@ class Payment
              * @throws \Brick\Math\Exception\NumberFormatException
              * @throws \Brick\Math\Exception\RoundingNecessaryException
              * @throws \Brick\Money\Exception\UnknownCurrencyException
+             * @throws \Brick\Math\Exception\MathException
+             * @throws \Brick\Money\Exception\ContextException
              */
             static fn(Transfer $transfer): Money => TransferMoneyParser::transferMoneyStringToMoneyObject($transfer->amount),
         )->reduce(
             /**
              * @throws \Brick\Math\Exception\MathException
              * @throws \Brick\Money\Exception\MoneyMismatchException
+             * @throws \Brick\Money\Exception\ContextException
              */
             static fn(Money $carry, Money $transfer): Money => $carry->plus($transfer),
             Money::zero('PLN'),
@@ -434,6 +439,7 @@ class Payment
      * @throws \Brick\Math\Exception\RoundingNecessaryException
      * @throws \Brick\Money\Exception\MoneyMismatchException
      * @throws \Brick\Money\Exception\UnknownCurrencyException
+     * @throws \Brick\Money\Exception\ContextException
      */
     public function amountMatch(Transfer $transfer): bool
     {

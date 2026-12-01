@@ -223,6 +223,9 @@ class AdminBookingModal extends AbstractController
         $this->userSearch = null;
     }
 
+    /**
+     * @throws \Brick\Math\Exception\MathException
+     */
     #[LiveAction]
     public function createBooking(): void
     {

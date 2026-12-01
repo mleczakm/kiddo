@@ -44,6 +44,7 @@ final class OrderPlacementService
      * @throws \InvalidArgumentException
      * @throws \LogicException
      * @throws \Random\RandomException
+     * @throws \Brick\Money\Exception\ContextException
      */
     public function place(
         User $user,
@@ -63,6 +64,7 @@ final class OrderPlacementService
              * @throws \LogicException
              * @throws \Doctrine\DBAL\Exception
              * @throws \Random\RandomException
+             * @throws \Brick\Money\Exception\ContextException
              */
             fn() => $this->placeTransactionally($user, $source, $paymentCode, $items, $options);
 
@@ -83,6 +85,7 @@ final class OrderPlacementService
      * @throws \LogicException
      * @throws \Doctrine\DBAL\Exception
      * @throws \Random\RandomException
+     * @throws \Brick\Money\Exception\ContextException
      */
     private function placeTransactionally(
         User $user,

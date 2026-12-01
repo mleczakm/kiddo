@@ -51,6 +51,8 @@ readonly class DailyLessonsReminderHandler
      * @throws \InvalidArgumentException
      * @throws \OutOfBoundsException
      * @throws \Symfony\Component\Messenger\Exception\ExceptionInterface
+     * @throws \Brick\Money\Exception\ContextException
+     * @throws \Brick\Money\Exception\UnknownCurrencyException
      */
     public function __invoke(DailyLessonsReminder $command): void
     {
@@ -69,6 +71,7 @@ readonly class DailyLessonsReminderHandler
             /**
              * @throws \Brick\Math\Exception\MathException
              * @throws \Brick\Money\Exception\MoneyMismatchException
+             * @throws \Brick\Money\Exception\ContextException
              */
             static fn(Money $carry, Payment $payment): Money => $carry->plus($payment->getAmount()),
             Money::zero('PLN'),

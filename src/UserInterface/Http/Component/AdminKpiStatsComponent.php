@@ -36,6 +36,8 @@ final class AdminKpiStatsComponent
      * @return array{bookingsCount: int, revenue: Money, occupancyRate: string, monthLabel: string}
      * @throws \Doctrine\ORM\NoResultException
      * @throws \Doctrine\ORM\NonUniqueResultException
+     * @throws \Brick\Money\Exception\ContextException
+     * @throws \Brick\Money\Exception\UnknownCurrencyException
      */
     public function getKpiStats(): array
     {

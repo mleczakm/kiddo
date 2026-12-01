@@ -57,6 +57,8 @@ final class BillingComponent extends AbstractController
      *
      * @throws \Brick\Money\Exception\MoneyMismatchException
      * @throws \Brick\Math\Exception\MathException
+     * @throws \Brick\Money\Exception\ContextException
+     * @throws \Brick\Money\Exception\UnknownCurrencyException
      */
     public function getMonths(): array
     {
@@ -79,6 +81,7 @@ final class BillingComponent extends AbstractController
      * @throws \Brick\Money\Exception\MoneyMismatchException
      * @throws \Brick\Math\Exception\MathException
      * @throws \Brick\Money\Exception\UnknownCurrencyException
+     * @throws \Brick\Money\Exception\ContextException
      */
     public function getTotalOutstanding(): Money
     {

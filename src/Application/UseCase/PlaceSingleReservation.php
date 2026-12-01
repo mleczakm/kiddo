@@ -60,6 +60,7 @@ final readonly class PlaceSingleReservation
      * @throws \Doctrine\DBAL\Exception
      * @throws \LogicException
      * @throws \Random\RandomException
+     * @throws \Brick\Money\Exception\ContextException
      */
     public function __invoke(AddBooking $command): void
     {

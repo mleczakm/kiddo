@@ -269,6 +269,9 @@ class AdminBookingsComponent extends AbstractController
             ->getResult();
     }
 
+    /**
+     * @throws \Brick\Math\Exception\MathException
+     */
     #[LiveAction]
     public function addManualBooking(): void
     {
@@ -694,6 +697,7 @@ class AdminBookingsComponent extends AbstractController
      * Calculate amount per lesson for a booking
      *
      * @throws MathException
+     * @throws \Brick\Money\Exception\ContextException
      */
     public function getAmountPerLesson(Booking $booking): ?Money
     {

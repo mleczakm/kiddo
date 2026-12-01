@@ -41,6 +41,9 @@ final class AdminGlobalSearchComponent extends AbstractController
      * @throws \Brick\Math\Exception\RoundingNecessaryException
      * @throws \Brick\Money\Exception\UnknownCurrencyException
      * @throws \InvalidArgumentException
+     * @throws \Brick\Math\Exception\MathException
+     * @throws \Brick\Money\Exception\ContextException
+     * @throws \RuntimeException
      */
     public function getResults(): array
     {
