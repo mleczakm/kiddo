@@ -16,6 +16,9 @@ $config->ignoreErrorsOnPackages(
         'bgalati/monolog-sentry-handler',
         // Referenced by class name as a holiday provider in config/services.yaml.
         'mleczakm/aeon-school-holidays',
+        // Registered as a bundle in config/bundles.php (the embedded Mercure hub); its
+        // classes are only `use`-imported by tests.
+        'mleczakm/swoole-bundle-mercure',
         // Loaded internally by symfony/runtime's bootstrap (Dotenv::bootEnv()), not
         // via a `use` statement in project code; .env/.env.prod are shipped in every
         // environment, including prod.
@@ -59,6 +62,8 @@ $config->ignoreErrorsOnPackages(
         'symfony/flex',
         'symfony/intl',
         'symfony/mailer',
+        // Twig mercure() helper, authorization cookie and hub wiring (config/packages/mercure.yaml).
+        'symfony/mercure-bundle',
         'symfony/mime',
         'symfony/monolog-bundle',
         'symfony/process',

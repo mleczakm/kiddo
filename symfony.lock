@@ -109,6 +109,9 @@
     "mleczakm/monolog-context-bundle": {
         "version": "dev-master"
     },
+    "mleczakm/swoole-bundle-mercure": {
+        "version": "v0.1.0"
+    },
     "mleczakm/swoole-bundle-observability": {
         "version": "v0.1.2"
     },
@@ -322,6 +325,18 @@
     },
     "symfony/mcp-bundle": {
         "version": "v0.12.0"
+    },
+    "symfony/mercure-bundle": {
+        "version": "0.7",
+        "recipe": {
+            "repo": "github.com/symfony/recipes",
+            "branch": "main",
+            "version": "0.6",
+            "ref": "1daa98ea877eed42f1c34fe2bf7131132f86fd1e"
+        },
+        "files": [
+            "config/packages/mercure.yaml"
+        ]
     },
     "symfony/messenger": {
         "version": "7.2",

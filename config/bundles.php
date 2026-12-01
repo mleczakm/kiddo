@@ -39,4 +39,6 @@ return [
     Symfony\UX\Dropzone\DropzoneBundle::class => ['all' => true],
     Kocal\BiomeJsBundle\KocalBiomeJsBundle::class => ['dev' => true],
     Mleczakm\MonologContextBundle\MonologContextBundle::class => ['all' => true],
+    SwooleBundle\Mercure\SwooleBundleMercureBundle::class => ['all' => true],
+    Symfony\Bundle\MercureBundle\MercureBundle::class => ['all' => true],
 ];

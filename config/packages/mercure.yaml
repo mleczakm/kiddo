@@ -1,0 +1,12 @@
+# Hubs are replaced by the hub embedded in the Swoole server (swoole_bundle_mercure.yaml), which
+# speaks the legacy protocol: "topic" query parameters and the "mercureAuthorization" cookie.
+mercure:
+    hubs:
+        default:
+            # Required by mercure-bundle but never called: publish() is in-process.
+            url: 'http://localhost/.well-known/mercure'
+            public_url: '%env(MERCURE_PUBLIC_URL)%'
+            protocol_version: '0.x'
+            jwt:
+                secret: '%env(MERCURE_JWT_SECRET)%'
+                publish: '*'

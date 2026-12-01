@@ -1,11 +1,19 @@
 {% set payments = this.getPayments() %}
 <div {{ attributes.defaults(
     awaitingPayment and paymentCode
-        ? {'data-poll': 'delay(3000)|refreshPaymentStatus'}
+        ? {'data-poll': 'delay(30000)|refreshPaymentStatus'}
         : {},
 ) }}>
     {% if awaitingPayment and paymentCode %}
         {% set watched = this.getWatchedPayment() %}
+        {% if watchedPaymentId %}
+            {# Pushed the moment the transfer is matched; the 30s poll above is only a fallback. #}
+            {% set topic = payment_status_topic(watchedPaymentId) %}
+            <div hidden {{ stimulus_controller('mercure-live-action', {
+                url: mercure(topic, {subscribe: topic}),
+                action: 'refreshPaymentStatus',
+            }) }}></div>
+        {% endif %}
         <section class="rounded-xl border border-panel-accent/30 bg-panel-accent-soft/50 p-4 sm:p-6">
             <div class="mb-4 flex items-center justify-between">
                 <p class="text-[11px] font-semibold uppercase tracking-wider text-panel-accent-ink">{{ 'panel.billing.pay_title'|trans }}</p>

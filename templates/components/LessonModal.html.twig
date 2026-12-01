@@ -8,7 +8,7 @@
             closeUrl: closeUrl,
         })).defaults(
             paymentStatus == 'awaiting_payment' and paymentCode
-                ? {'data-poll': 'delay(3000)|refreshPaymentStatus'}
+                ? {'data-poll': 'delay(30000)|refreshPaymentStatus'}
                 : {},
         ) }}
 >
@@ -100,6 +100,15 @@
                     <div class="bg-white border border-gray-200 rounded-lg shadow-md p-8 max-w-lg w-full text-center">
                         {% if paymentStatus == 'awaiting_payment' %}
                             <div class="text-sm text-muted-foreground mb-4">{{ 'payment.awaiting'|trans }}</div>
+                            {% set watched_payment_id = this.watchedPaymentIdForUpdates %}
+                            {% if watched_payment_id %}
+                                {# Pushed the moment the transfer is matched; the 30s poll is only a fallback. #}
+                                {% set topic = payment_status_topic(watched_payment_id) %}
+                                <div hidden {{ stimulus_controller('mercure-live-action', {
+                                    url: mercure(topic, {subscribe: topic}),
+                                    action: 'refreshPaymentStatus',
+                                }) }}></div>
+                            {% endif %}
                         {% endif %}
                         <div class="text-2xl font-bold text-workshop-brown mb-4">
                             {{ 'blik.instruction'|trans }} <span

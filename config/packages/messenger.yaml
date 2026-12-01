@@ -58,6 +58,8 @@ framework:
             # and from the scheduler; keep sync so it never becomes a nested async dispatch.
             'App\Application\Command\OfferWaitlistSeats': sync
             'App\Application\Command\ExpireWaitlistOffers': sync
+            # Mercure push after a payment status change; dispatched after the current bus commits.
+            'App\Application\Command\PublishPaymentStatus': sync
             # Route everything else to async
             '*': async
 

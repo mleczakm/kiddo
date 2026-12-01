@@ -937,6 +937,16 @@ class LessonModal extends AbstractController
         return $this->resolveWatchedPayment()?->getExpiresAt();
     }
 
+    /**
+     * Id of the payment shown in the awaiting-payment view, for its Mercure status topic.
+     */
+    public function getWatchedPaymentIdForUpdates(): ?string
+    {
+        $payment = $this->resolveWatchedPayment();
+
+        return $payment === null ? null : (string) $payment->getId();
+    }
+
     private function resolveWatchedPayment(): ?Payment
     {
         $payment = $this->findWatchedPayment();

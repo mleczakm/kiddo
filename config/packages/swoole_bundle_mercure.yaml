@@ -1,0 +1,12 @@
+# Mercure hub served by the Swoole HTTP workers at /.well-known/mercure, ahead of the Symfony
+# kernel (an SSE subscription holds no pooled services). Updates published anywhere in the
+# server - HTTP workers or task workers - are fanned out to every HTTP worker.
+swoole_bundle_mercure:
+    enabled: true
+    jwt:
+        secret: '%env(MERCURE_JWT_SECRET)%'
+    # Every topic Kiddo publishes is private; subscribers without the authorization cookie
+    # have nothing to receive.
+    anonymous: false
+    # Below Cloudflare's 100s idle timeout with room to spare.
+    heartbeat: 20

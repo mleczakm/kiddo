@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Tests\UserInterface\Http\Component;
 
+use App\Application\Service\Payment\PaymentStatusTopic;
 use App\Entity\Booking;
 use App\Entity\Payment;
 use App\Tests\Assembler\BookingAssembler;
@@ -127,6 +128,17 @@ final class OutstandingPaymentsComponentTest extends WebTestCase
         $html = (string) $rendered->render();
 
         static::assertStringContainsString('data-poll', $html);
+        static::assertStringContainsString('data-controller="mercure-live-action"', $html);
+        static::assertStringContainsString(rawurlencode(PaymentStatusTopic::for((string) $payment->getId())), $html);
+
+        // The re-render also grants the browser a subscriber cookie for that one topic.
+        $cookies = [];
+        foreach ($rendered->response()->headers->getCookies() as $cookie) {
+            $cookies[$cookie->getName()] = $cookie;
+        }
+        static::assertArrayHasKey('mercureAuthorization', $cookies);
+        static::assertSame('/.well-known/mercure', $cookies['mercureAuthorization']->getPath());
+        static::assertTrue($cookies['mercureAuthorization']->isHttpOnly());
         static::assertStringContainsString('data-controller="payment-countdown"', $html);
         static::assertStringContainsString('przelew ekspresowy', $html);
         static::assertStringContainsString('https://calendar.google.com/calendar/render', $html);
