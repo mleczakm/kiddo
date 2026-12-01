@@ -8,9 +8,9 @@ use App\Infrastructure\Doctrine\Repository\SeriesRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\Common\Collections\Criteria;
-use Doctrine\Common\Collections\Order;
 use Doctrine\Common\Collections\Selectable;
 use Doctrine\ORM\Mapping as ORM;
+use SortDirection;
 use Symfony\Component\Uid\Ulid;
 
 #[ORM\Entity(repositoryClass: SeriesRepository::class)]
@@ -71,7 +71,7 @@ class Series
             ->where(Criteria::expr()->gte('schedule', $lesson->schedule))
             ->setMaxResults($limit)
             ->orderBy([
-                'id' => Order::Ascending,
+                'id' => SortDirection::Ascending,
             ]);
 
         return $this->lessons->matching($criteria)->toArray();
@@ -83,7 +83,7 @@ class Series
             ->where(Criteria::expr()->gt('schedule', $lesson->schedule))
             ->setMaxResults(1)
             ->orderBy([
-                'id' => Order::Ascending,
+                'id' => SortDirection::Ascending,
             ]);
 
         $lesson = $this->lessons->matching($criteria)->first();
@@ -97,7 +97,7 @@ class Series
             ->where(Criteria::expr()->lt('schedule', $lesson->schedule))
             ->setMaxResults(1)
             ->orderBy([
-                'id' => Order::Descending,
+                'id' => SortDirection::Descending,
             ]);
 
         $lesson = $this->lessons->matching($criteria)->first();
