@@ -15,6 +15,9 @@
         <ini name="display_errors" value="1" />
         <ini name="error_reporting" value="-1" />
         <env name="APP_ENV" value="test" force="true" />
+        <!-- Symfony 8.2's KernelTestCase reads $_SERVER before $_ENV, and the container's real APP_ENV
+             (baked into the image, or from .env.local via compose.override.yaml) lands in $_SERVER. -->
+        <server name="APP_ENV" value="test" force="true" />
         <env name="SHELL_VERBOSITY" value="-1" />
         <env name="SYMFONY_PHPUNIT_REMOVE" value="" />
         <env name="KERNEL_CLASS" value="App\Kernel" />

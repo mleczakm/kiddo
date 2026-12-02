@@ -137,6 +137,17 @@ final class FastReservationJourneyTest extends WebTestCase
     {
         // Step 2: a transfer email arrives with the matching code -> payment
         // is paid and the booking is automatically confirmed.
+        // The entity manager passed in was closed by kernel.terminate after the last HTTP step, and under Symfony
+        // 8.2 nothing reopens it before the next request. Reset it through the registry, as is done below, and
+        // carry on with the fresh one.
+        /** @var ManagerRegistry $registry */
+        $registry = static::getContainer()->get('doctrine');
+        $registry->resetManager();
+        /** @var EntityManagerInterface $em */
+        $em = static::getContainer()->get(EntityManagerInterface::class);
+        // The bus as well: the one passed in would run its handlers against the old container's services.
+        /** @var MessageBusInterface $messageBus */
+        $messageBus = static::getContainer()->get(MessageBusInterface::class);
         $payment = $booking->getPayment();
         static::assertInstanceOf(Payment::class, $payment);
         $paymentCode = $payment->getPaymentCode()?->getCode();

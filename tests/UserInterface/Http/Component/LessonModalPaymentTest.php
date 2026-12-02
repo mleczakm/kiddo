@@ -23,6 +23,7 @@ use App\Tests\Support\RecordingMercureBroadcaster;
 use App\UserInterface\Http\Component\LessonModal;
 use Brick\Money\Money;
 use Doctrine\ORM\EntityManagerInterface;
+use Doctrine\Persistence\ManagerRegistry;
 use PHPUnit\Framework\Attributes\Group;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 use Symfony\Component\Clock\Clock;
@@ -426,6 +427,17 @@ final class LessonModalPaymentTest extends WebTestCase
         $html = (string) $component->render();
         static::assertStringContainsString('data-controller="mercure-live-action"', $html);
         static::assertStringContainsString(rawurlencode($topic), $html);
+
+        // The client rebooted the kernel for the requests above, and Symfony 8.2 resets the container it left,
+        // so what was taken from it before no longer is what a flush now publishes through. The entity manager is
+        // closed by kernel.terminate after the last request and, under 8.2, nothing reopens it for us.
+        /** @var ManagerRegistry $registry */
+        $registry = static::getContainer()->get('doctrine');
+        $registry->resetManager();
+        /** @var EntityManagerInterface $em */
+        $em = static::getContainer()->get(EntityManagerInterface::class);
+        /** @var RecordingMercureBroadcaster $broadcaster */
+        $broadcaster = static::getContainer()->get(RecordingMercureBroadcaster::class);
 
         $em->clear();
         $reloaded = $em->find(Payment::class, Ulid::fromString($paymentId));

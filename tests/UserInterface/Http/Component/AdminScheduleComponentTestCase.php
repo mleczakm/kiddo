@@ -32,6 +32,9 @@ abstract class AdminScheduleComponentTestCase extends WebTestCase
     protected function setUp(): void
     {
         $this->client = static::createClient();
+        // Symfony 8.2 resets the old container when the client reboots the kernel between requests, so the
+        // entity manager fetched above would hand out repositories from a dead container's fresh services.
+        $this->client->disableReboot();
         $em = self::getContainer()->get(EntityManagerInterface::class);
         static::assertInstanceOf(EntityManagerInterface::class, $em);
         $this->em = $em;
