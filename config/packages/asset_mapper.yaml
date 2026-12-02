@@ -9,3 +9,12 @@ when@prod:
     framework:
         asset_mapper:
             missing_import_mode: warn
+
+# symfonycasts/tailwind-bundle turns itself off in the test env (strict_mode defaults to false
+# there), so app.css is compiled as-is and its `@import "tailwindcss"` cannot be resolved without
+# a Tailwind build - which CI's test image does not have (the build output is removed after it
+# warms the image). The tests never need the built CSS, so only warn there.
+when@test:
+    framework:
+        asset_mapper:
+            missing_import_mode: warn
