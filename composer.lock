@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "b0f3583b970cb047454571c22ac6685c",
+    "content-hash": "ab154c461945a686dcb5b92600e8cefe",
     "packages": [
         {
             "name": "aeon-php/calendar",
@@ -3776,16 +3776,16 @@
         },
         {
             "name": "mleczakm/swoole-bundle-scheduler",
-            "version": "v0.3.0",
+            "version": "v0.3.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/mleczakm/swoole-bundle-scheduler.git",
-                "reference": "91c23bfd6305d7b0ee11b4c358d20cbf722c3df2"
+                "reference": "f8aa38f29bc9a60cd0a200aeabf2bc62d5e4fe1b"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/mleczakm/swoole-bundle-scheduler/zipball/91c23bfd6305d7b0ee11b4c358d20cbf722c3df2",
-                "reference": "91c23bfd6305d7b0ee11b4c358d20cbf722c3df2",
+                "url": "https://api.github.com/repos/mleczakm/swoole-bundle-scheduler/zipball/f8aa38f29bc9a60cd0a200aeabf2bc62d5e4fe1b",
+                "reference": "f8aa38f29bc9a60cd0a200aeabf2bc62d5e4fe1b",
                 "shasum": ""
             },
             "require": {
@@ -3846,10 +3846,10 @@
             ],
             "support": {
                 "issues": "https://github.com/mleczakm/swoole-bundle-scheduler/issues",
-                "source": "https://github.com/mleczakm/swoole-bundle-scheduler/tree/v0.3.0"
+                "source": "https://github.com/mleczakm/swoole-bundle-scheduler/tree/v0.3.1"
             },
-            "time": "2026-11-15T22:23:27+00:00",
-            "published-time": "2026-11-15T22:24:18+00:00"
+            "time": "2026-12-01T19:39:21+00:00",
+            "published-time": "2026-12-01T19:39:38+00:00"
         },
         {
             "name": "mleczakm/twig-now",
