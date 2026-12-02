@@ -38,3 +38,7 @@ artifact. Add the `E2E` check to the branch protection rules if it should block 
 - Prefer `data-testid` (see `templates/admin/lesson_show.html.twig`) over translated text.
 - Tests share one database and run serially: restore what you change (see `lesson-lifecycle.spec.ts`).
 - The Playwright image tag in `compose.e2e.yaml` must match `@playwright/test` in `package.json`.
+- The e2e container shares the app container's network (`network_mode: service:php`), so the app is
+  reached at `http://localhost:9501`. The embedded Mercure hub only accepts plain HTTP on `localhost`,
+  and `order-flow.spec.ts` asserts that the payment status arrives over the Mercure stream rather
+  than through the 30s poll fallback.

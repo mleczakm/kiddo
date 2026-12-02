@@ -31,6 +31,12 @@ test('a parent books a workshop, pays by transfer and the booking is confirmed',
   if (await withdrawal.count()) {
     await withdrawal.check();
   }
+  // The awaiting-payment view subscribes to the payment's Mercure topic (the hub is embedded in the
+  // server); watch for the stream so the test fails loudly if push is broken instead of silently
+  // falling back to the 30s poll.
+  const hubStream = page.waitForResponse(
+    (response) => response.url().includes('/.well-known/mercure') && response.status() === 200,
+  );
   await page.getByTestId('confirm-booking').click();
 
   // 3. The modal now waits for the transfer and shows the code to put in its title.
@@ -40,11 +46,16 @@ test('a parent books a workshop, pays by transfer and the booking is confirmed',
   expect(paymentCode).toMatch(/^[A-Z0-9]{4,}$/);
   const amount = bankAmount(await page.getByTestId('payment-amount').innerText());
 
+  // The browser got its subscriber cookie and the hub accepted the subscription.
+  const stream = await hubStream;
+  expect(stream.headers()['content-type']).toContain('text/event-stream');
+
   // 4. The bank confirms the transfer.
   await sendBankTransfer(request, { amount, title: paymentCode });
 
-  // 5. The open modal polls the payment status and flips to "paid" without a reload.
-  await expect(page.getByTestId('payment-paid')).toBeVisible({ timeout: 20_000 });
+  // 5. The open modal is pushed the status change over Mercure and flips to "paid" without a
+  //    reload - well inside the 30s of the polling fallback.
+  await expect(page.getByTestId('payment-paid')).toBeVisible({ timeout: 12_000 });
 
   // 6. The reservation is confirmed: it now shows up in the parent's schedule.
   await page.goto('/panel/zajecia');

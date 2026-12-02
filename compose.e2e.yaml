@@ -72,6 +72,11 @@ services:
     # Run as the host user so node_modules/ and reports are not root-owned.
     user: "${E2E_UID:-1000}:${E2E_GID:-1000}"
     init: true
+    # Share the app container's network namespace, so the browser reaches the app at
+    # http://localhost:9501 - the address its embedded Mercure hub (swoole_bundle_mercure.yaml)
+    # is configured for. Mercure 1.0 refuses a plain-HTTP public URL on any other host, and that
+    # URL is also what the page tells the browser to open its event stream on.
+    network_mode: "service:php"
     depends_on:
       php:
         condition: service_healthy
@@ -79,7 +84,7 @@ services:
       HOME: /tmp
       CI: "${CI:-}"
       E2E_IN_CONTAINER: "1"
-      E2E_BASE_URL: http://php:9501
+      E2E_BASE_URL: http://localhost:9501
       E2E_MAILPIT_URL: http://mailer:8025
       E2E_BANK_MAIL_ADDRESS: "e2e-inbox@bank-mail.e2e.test"
       E2E_BANK_MAIL_WEBHOOK_SECRET: "e2e-only-webhook-secret-not-for-production-use-0123456789"
