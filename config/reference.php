@@ -2021,15 +2021,21 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  * @psalm-type SwooleBundleMercureConfig = array{
  *     enabled?: bool|Param, // Serve a Mercure hub from the Swoole HTTP workers. // Default: false
  *     path?: scalar|Param|null, // Path of the hub endpoint, served ahead of the Symfony kernel. // Default: "/.well-known/mercure"
+ *     protocol_version?: "0.x"|"1.0"|Param, // Default: "0.x"
+ *     resource?: scalar|Param|null, // Default: null
  *     jwt?: array{ // Key verifying subscriber (and publisher) JWTs. Without it only public updates can be received.
  *         secret?: scalar|Param|null, // Default: null
- *         algorithm?: "hmac.sha256"|"hmac.sha384"|"hmac.sha512"|Param, // Default: "hmac.sha256"
+ *         issuer?: scalar|Param|null, // Default: null
+ *         algorithm?: "hmac.sha256"|"hmac.sha384"|"hmac.sha512"|"rsa.sha256"|"rsa.sha384"|"rsa.sha512"|"ecdsa.sha256"|"eddsa"|Param, // Default: "hmac.sha256"
  *     },
+ *     allowed_origins?: list<scalar|Param|null>,
  *     anonymous?: bool|Param, // Accept subscribers without a JWT (they receive public updates only). // Default: true
- *     cookie_name?: scalar|Param|null, // Cookie carrying the subscriber JWT. // Default: "mercureAuthorization"
+ *     cookie_name?: scalar|Param|null, // Cookie carrying the subscriber JWT. // Default: null
  *     publish_endpoint?: bool|Param, // Accept updates POSTed to the hub with a publisher JWT, for publishers outside the server process. // Default: false
  *     heartbeat?: int|Param, // Seconds between keep-alive comments on an idle stream. // Default: 15
- *     history_size?: int|Param, // Recent updates kept per worker for clients reconnecting with Last-Event-ID; 0 disables replay. // Default: 100
+ *     history_pool?: scalar|Param|null, // Default: null
+ *     history_lock_factory?: scalar|Param|null, // Default: null
+ *     history_size?: int|Param, // Updates retained in the configured pool for reconnecting clients. 0 disables replay. // Default: 100
  *     subscriber_buffer?: int|Param, // Updates queued per subscriber before it is dropped as too slow (it reconnects and replays). // Default: 64
  *     replace_mercure_bundle_hubs?: bool|Param, // Replace the hubs of symfony/mercure-bundle with the embedded one, so publish() stays in-process. // Default: true
  *     ...<string, mixed>

@@ -19,12 +19,11 @@ use App\Tests\Assembler\LessonMetadataAssembler;
 use App\Tests\Assembler\PaymentAssembler;
 use App\Tests\Assembler\SeriesAssembler;
 use App\Tests\Assembler\UserAssembler;
+use App\Tests\Support\RecordingMercureBroadcaster;
 use App\UserInterface\Http\Component\LessonModal;
 use Brick\Money\Money;
 use Doctrine\ORM\EntityManagerInterface;
 use PHPUnit\Framework\Attributes\Group;
-use SwooleBundle\Mercure\Hub\Broker;
-use SwooleBundle\Mercure\Hub\Message;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 use Symfony\Component\Clock\Clock;
 use Symfony\Component\Clock\MockClock;
@@ -372,8 +371,8 @@ final class LessonModalPaymentTest extends WebTestCase
         /** @var EntityManagerInterface $em */
         $em = static::getContainer()->get(EntityManagerInterface::class);
         // Same container as $em: the client reboots the kernel between requests.
-        /** @var Broker $broker */
-        $broker = static::getContainer()->get(Broker::class);
+        /** @var RecordingMercureBroadcaster $broadcaster */
+        $broadcaster = static::getContainer()->get(RecordingMercureBroadcaster::class);
 
         $user = UserAssembler::new()->assemble();
         $series = SeriesAssembler::new()->withType(WorkshopType::ONE_TIME)->assemble();
@@ -428,8 +427,6 @@ final class LessonModalPaymentTest extends WebTestCase
         static::assertStringContainsString('data-controller="mercure-live-action"', $html);
         static::assertStringContainsString(rawurlencode($topic), $html);
 
-        $broker->dispatch(new Message('before-paid', ['urn:test:marker'], ''));
-
         $em->clear();
         $reloaded = $em->find(Payment::class, Ulid::fromString($paymentId));
         static::assertNotNull($reloaded);
@@ -438,12 +435,9 @@ final class LessonModalPaymentTest extends WebTestCase
         $em->clear();
 
         // ...and the status change is published to it, privately, once flushed.
-        $published = array_values(array_filter(
-            $broker->since('before-paid') ?? [],
-            static fn(Message $message): bool => $message->topics === [$topic],
-        ));
-        static::assertCount(1, $published);
-        static::assertTrue($published[0]->private);
+        static::assertCount(1, $broadcaster->messages);
+        static::assertSame([$topic], $broadcaster->messages[0]->topics);
+        static::assertTrue($broadcaster->messages[0]->private);
 
         $component->call('refreshPaymentStatus');
         /** @var LessonModal $paid */

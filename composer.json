@@ -69,7 +69,7 @@
     "minishlink/web-push": "^11.0",
     "mleczakm/aeon-school-holidays": "^1.0",
     "mleczakm/monolog-context-bundle": "dev-master",
-    "mleczakm/swoole-bundle-mercure": "^0.1",
+    "mleczakm/swoole-bundle-mercure": "^0.2",
     "mleczakm/swoole-bundle-observability": "^0.1.4",
     "mleczakm/swoole-bundle-scheduler": "^0.3.1",
     "mleczakm/twig-now": "^0.1.0",

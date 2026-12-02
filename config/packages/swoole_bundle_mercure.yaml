@@ -3,9 +3,13 @@
 # server - HTTP workers or task workers - are fanned out to every HTTP worker.
 swoole_bundle_mercure:
     enabled: true
+    protocol_version: '1.0'
+    resource: '%env(MERCURE_PUBLIC_URL)%'
+    cookie_name: '%env(MERCURE_COOKIE_NAME)%'
     jwt:
         secret: '%env(MERCURE_JWT_SECRET)%'
-    # Every topic Kiddo publishes is private; subscribers without the authorization cookie
+        issuer: '%env(MERCURE_JWT_ISSUER)%'
+    # Every topic Kiddo publishes is private; subscribers without the access-token cookie
     # have nothing to receive.
     anonymous: false
     # Below Cloudflare's 100s idle timeout with room to spare.

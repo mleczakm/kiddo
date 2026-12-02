@@ -1,12 +1,18 @@
 # Hubs are replaced by the hub embedded in the Swoole server (swoole_bundle_mercure.yaml), which
-# speaks the legacy protocol: "topic" query parameters and the "mercureAuthorization" cookie.
+# speaks Mercure 1.0: "match" query parameters, OAuth access-token cookie, authorization_details.
 mercure:
     hubs:
         default:
             # Required by mercure-bundle but never called: publish() is in-process.
             url: 'http://localhost/.well-known/mercure'
+            # Also the token audience: must equal swoole_bundle_mercure.resource.
             public_url: '%env(MERCURE_PUBLIC_URL)%'
-            protocol_version: '0.x'
+            protocol_version: '1.0'
+            cookie_name: '%env(MERCURE_COOKIE_NAME)%'
             jwt:
                 secret: '%env(MERCURE_JWT_SECRET)%'
                 publish: '*'
+                claims:
+                    iss: '%env(MERCURE_JWT_ISSUER)%'
+                    sub: 'kiddo'
+                    client_id: 'kiddo'

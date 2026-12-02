@@ -136,9 +136,10 @@ final class OutstandingPaymentsComponentTest extends WebTestCase
         foreach ($rendered->response()->headers->getCookies() as $cookie) {
             $cookies[$cookie->getName()] = $cookie;
         }
-        static::assertArrayHasKey('mercureAuthorization', $cookies);
-        static::assertSame('/.well-known/mercure', $cookies['mercureAuthorization']->getPath());
-        static::assertTrue($cookies['mercureAuthorization']->isHttpOnly());
+        static::assertArrayHasKey('mercure_access_token', $cookies);
+        static::assertSame('/.well-known/mercure', $cookies['mercure_access_token']->getPath());
+        static::assertStringContainsString('match=', $html);
+        static::assertTrue($cookies['mercure_access_token']->isHttpOnly());
         static::assertStringContainsString('data-controller="payment-countdown"', $html);
         static::assertStringContainsString('przelew ekspresowy', $html);
         static::assertStringContainsString('https://calendar.google.com/calendar/render', $html);

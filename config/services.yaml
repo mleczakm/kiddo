@@ -366,6 +366,14 @@ when@dev:
 # Test-specific service overrides
 when@test:
   services:
+    # Records Mercure pushes instead of fanning them out to (non-existent) Swoole subscribers.
+    App\Tests\Support\RecordingMercureBroadcaster:
+      public: true
+
+    SwooleBundle\Mercure\Hub\Broadcaster:
+      alias: App\Tests\Support\RecordingMercureBroadcaster
+      public: true
+
     Sentry\State\HubInterface:
       factory: [ 'Sentry\SentrySdk', 'getCurrentHub' ]
 
