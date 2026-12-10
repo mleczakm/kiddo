@@ -29,6 +29,10 @@ novaway_feature_flag:
           # Chat-assistant waitlist ("notify me when a spot frees up"). A single
           # lesson can still be opted out via Lesson::waitlistEnabled = false.
           waitlist: true
+          # Customer ratings (floating button, weekly-at-most requests by bubble and e-mail) and
+          # the aggregate activity/ratings panel at /admin/opinie-klientow. OFF on prod until the
+          # privacy notice mentions it; see App\Application\Feedback\ProductFeedback.
+          product_feedback: false
 
 # The "features" map is a raw array and REPLACES the base map (see the test
 # block's comment) - so any environment override must restate every flag.
@@ -50,6 +54,7 @@ when@dev:
             pricing_admin: true
             subscriptions: true
             waitlist: true
+            product_feedback: true
 
 when@test:
   novaway_feature_flag:
@@ -73,3 +78,4 @@ when@test:
             manual_bookings: true
             subscriptions: true
             waitlist: true
+            product_feedback: true

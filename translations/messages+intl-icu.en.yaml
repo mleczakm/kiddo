@@ -601,3 +601,36 @@ cart:
     remove: Remove code
     invalid: Invalid promotion code.
     applied: 'Applied code: {code}'
+feedback:
+  widget:
+    label: 'Rate us'
+    open: 'Rate the workshop'
+    rate: 'Rate from 0 to 10'
+    dismiss: 'Close'
+  question:
+    general: 'How would you rate using our website and booking?'
+    booking: 'How was booking the class?'
+    lesson: 'How would you rate the “{title}” class?'
+  page:
+    title: 'Your feedback'
+    scale: 'Rating from 0 to 10'
+    lowest: '0 — very poor'
+    highest: '10 — excellent'
+    comment: 'Comment (optional)'
+    submit: 'Send rating'
+    privacy: 'We look at ratings only in aggregate, without names. The workshop administrators read comments — please do not include children’s details.'
+    thanks: 'Thank you for your feedback!'
+    thanks_hint: 'Every rating helps us improve our classes.'
+    back: 'Back to your account'
+    unavailable: 'Survey unavailable'
+    unavailable_hint: 'The link may have expired or belongs to another account.'
+  preferences:
+    frequency: 'We ask for a rating at most once a week, on the website or by email.'
+    opt_out: 'Don’t ask me for ratings'
+    opt_in: 'Turn rating requests back on'
+    opted_out: 'We won’t ask you for ratings or send rating links. You can still rate us any time with the star button.'
+  error:
+    score: 'Choose a rating from 0 to 10.'
+    comment: 'Comments can be up to 2,000 characters long.'
+    daily_limit: 'You have reached the daily feedback limit. Try again tomorrow.'
+    stale_form: 'Refresh the page and send your feedback again.'

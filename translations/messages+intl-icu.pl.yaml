@@ -1057,6 +1057,7 @@ admin:
     schedule: Harmonogram
     transfers: Płatności
     pricing: Cennik
+    feedback: Opinie klientów
     settings: Ustawienia
     help: Pomoc i dokumentacja
     coming_soon: 'Sekcja "{tab}" wkrótce dostępna'
@@ -1381,3 +1382,69 @@ account:
     confirm_required: "Wpisz „USUŃ”, aby potwierdzić trwałe usunięcie konta."
     done: "Zapisano. Za chwilę zostaniesz wylogowany."
     delete_statement: "Żądam trwałego usunięcia konta i anonimizacji moich danych osobowych."
+feedback:
+  widget:
+    label: 'Ocena Warsztatowni'
+    open: 'Oceń Warsztatownię'
+    rate: 'Oceń w skali 0–10'
+    dismiss: 'Zamknij'
+  question:
+    general: 'Jak oceniasz korzystanie z naszej strony i rezerwacji?'
+    booking: 'Jak oceniasz rezerwację zajęć?'
+    lesson: 'Jak oceniasz zajęcia „{title}”?'
+  page:
+    title: 'Twoja opinia'
+    scale: 'Ocena od 0 do 10'
+    lowest: '0 — bardzo źle'
+    highest: '10 — znakomicie'
+    comment: 'Komentarz (opcjonalnie)'
+    submit: 'Wyślij ocenę'
+    privacy: 'Oceny oglądamy tylko zbiorczo, bez nazwisk. Komentarz przeczytają administratorzy Warsztatowni — nie wpisuj w nim danych dzieci.'
+    thanks: 'Dziękujemy za opinię!'
+    thanks_hint: 'Każda ocena pomaga nam ulepszać zajęcia.'
+    back: 'Wróć do panelu'
+    unavailable: 'Ankieta niedostępna'
+    unavailable_hint: 'Link mógł wygasnąć albo jest przeznaczony dla innego konta.'
+  preferences:
+    frequency: 'Prosimy o ocenę najwyżej raz w tygodniu — na stronie albo e-mailem.'
+    opt_out: 'Nie proś mnie o oceny'
+    opt_in: 'Włącz prośby o ocenę'
+    opted_out: 'Nie prosimy Cię o oceny ani nie wysyłamy linków do oceny. Ocenę możesz zawsze wystawić sam(a) — przyciskiem z gwiazdką.'
+  error:
+    score: 'Wybierz ocenę od 0 do 10.'
+    comment: 'Komentarz może mieć do 2000 znaków.'
+    daily_limit: 'Dzienny limit opinii został wykorzystany. Spróbuj ponownie jutro.'
+    stale_form: 'Odśwież stronę i wyślij opinię ponownie.'
+admin_feedback:
+  title: 'Opinie i aktywność klientów'
+  intro: 'Tylko dane zbiorcze: bez nazwisk i aktywności poszczególnych osób. Liczymy rodziców (bez kont zespołu i sesji podglądu konta).'
+  period: 'Okres'
+  period_days: 'Ostatnie {days} dni'
+  show: 'Pokaż'
+  activity: 'Aktywność'
+  active_users: 'Aktywni rodzice'
+  average_daily: 'Średnio dziennie'
+  returning: 'Powracający'
+  stickiness: 'Regularność'
+  activity_hint: 'Aktywny dzień to dzień, w którym rodzic otworzył stronę po zalogowaniu. Powracający byli aktywni co najmniej dwa dni. Regularność to średnia dzienna liczba aktywnych jako odsetek wszystkich aktywnych w okresie.'
+  day: 'Dzień'
+  week_from: 'Tydzień od'
+  bookings: 'Rezerwacje'
+  ratings: 'Oceny'
+  by_source: 'Oceny według źródła'
+  by_workshop: 'Oceny zajęć według warsztatu'
+  nps_hint: 'NPS = odsetek ocen 9–10 minus odsetek ocen 0–6 (od −100 do 100). Wynik pokazujemy od {min} odpowiedzi, żeby pojedynczej oceny nie dało się przypisać rodzicowi.'
+  source_col: 'Źródło'
+  workshop_col: 'Warsztat'
+  responses: 'Odpowiedzi'
+  average: 'Średnia'
+  too_few: 'Za mało odpowiedzi, by pokazać wynik.'
+  no_ratings: 'Brak ocen w tym okresie.'
+  comments: 'Ostatnie komentarze'
+  score: 'Ocena'
+  comment: 'Komentarz'
+  no_comments: 'Brak komentarzy w tym okresie.'
+  source:
+    general: 'Strona i rezerwacje'
+    booking: 'Rezerwacja'
+    lesson: 'Zajęcia'

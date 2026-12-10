@@ -7,6 +7,8 @@ namespace App\Application\Account;
 use App\Entity\ActivityLog;
 use App\Entity\Booking;
 use App\Entity\Child;
+use App\Entity\FeedbackActiveDay;
+use App\Entity\FeedbackSurvey;
 use App\Entity\Notification;
 use App\Entity\RefundRequest;
 use App\Entity\User;
@@ -76,6 +78,16 @@ final readonly class UserAnonymizer
 
         $this->entityManager
             ->createQuery('DELETE ' . Notification::class . ' n WHERE n.user = :user')
+            ->setParameter('user', $user)
+            ->execute();
+
+        // Ratings stay in the aggregates; the words a parent wrote, and their visit days, go with the account.
+        $this->entityManager
+            ->createQuery('UPDATE ' . FeedbackSurvey::class . " f SET f.comment = '' WHERE f.user = :user")
+            ->setParameter('user', $user)
+            ->execute();
+        $this->entityManager
+            ->createQuery('DELETE ' . FeedbackActiveDay::class . ' d WHERE d.user = :user')
             ->setParameter('user', $user)
             ->execute();
 

@@ -1,0 +1,130 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}{{ 'admin_feedback.title'|trans }} | Kiddo Admin{% endblock %}
+
+{% macro rating_rows(ratings) %}
+    {% for rating in ratings %}
+        <tr class="border-t border-slate-100">
+            <th scope="row" class="py-2 pr-4 text-left font-semibold text-slate-800">{{ rating.label }}</th>
+            <td class="py-2 pr-4 tabular-nums">{{ rating.count }}</td>
+            {% if rating.enough() %}
+                <td class="py-2 pr-4 tabular-nums">{{ rating.average()|number_format(1, ',') }}</td>
+                <td class="py-2 pr-4 tabular-nums font-bold">{{ rating.nps() }}</td>
+                <td class="py-2 pr-4 tabular-nums">{{ rating.detractors() }}%</td>
+                <td class="py-2 pr-4 tabular-nums">{{ rating.passives() }}%</td>
+                <td class="py-2 pr-4 tabular-nums">{{ rating.promoters() }}%</td>
+            {% else %}
+                <td colspan="5" class="py-2 pr-4 text-slate-400">{{ 'admin_feedback.too_few'|trans }}</td>
+            {% endif %}
+        </tr>
+    {% else %}
+        <tr><td colspan="7" class="py-3 text-slate-400">{{ 'admin_feedback.no_ratings'|trans }}</td></tr>
+    {% endfor %}
+{% endmacro %}
+
+{% block body %}
+{% set s = summary %}
+<div class="space-y-6" data-feedback-panel>
+    <div>
+        <h1 class="text-3xl font-black text-slate-900">{{ 'admin_feedback.title'|trans }}</h1>
+        <p class="mt-1 text-sm text-slate-500">{{ 'admin_feedback.intro'|trans }}</p>
+    </div>
+
+    <form method="get" class="flex flex-wrap items-end gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+        <label class="block text-sm font-bold">{{ 'admin_feedback.period'|trans }}
+            <select name="days" class="mt-1 block rounded-xl border border-slate-300 px-3 py-2">
+                {% for days in periods %}
+                    <option value="{{ days }}"{% if days == s.days %} selected{% endif %}>{{ 'admin_feedback.period_days'|trans({days: days}) }}</option>
+                {% endfor %}
+            </select>
+        </label>
+        <button type="submit" class="rounded-xl bg-indigo-600 px-4 py-2 text-sm font-bold text-white hover:bg-indigo-700">{{ 'admin_feedback.show'|trans }}</button>
+    </form>
+
+    <section class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+        <h2 class="text-lg font-black text-slate-900">{{ 'admin_feedback.activity'|trans }}</h2>
+        <dl class="mt-4 grid grid-cols-2 gap-3 md:grid-cols-4">
+            {% for label, value in {
+                ('admin_feedback.active_users'|trans): s.activity.activeUsers,
+                ('admin_feedback.average_daily'|trans): s.activity.averageDaily|number_format(1, ','),
+                ('admin_feedback.returning'|trans): s.activity.returning,
+                ('admin_feedback.stickiness'|trans): s.activity.stickiness ~ '%',
+            } %}
+                <div class="rounded-xl border border-slate-200 p-3">
+                    <dt class="text-xs font-semibold text-slate-500">{{ label }}</dt>
+                    <dd class="mt-1 text-2xl font-black tabular-nums text-slate-900">{{ value }}</dd>
+                </div>
+            {% endfor %}
+        </dl>
+        <p class="mt-3 text-xs text-slate-500">{{ 'admin_feedback.activity_hint'|trans }}</p>
+        <div class="mt-4 overflow-x-auto">
+            <table class="w-full text-sm">
+                <thead><tr class="text-left text-xs uppercase text-slate-400">
+                    <th scope="col" class="py-2 pr-4">{{ (s.days == 7 ? 'admin_feedback.day' : 'admin_feedback.week_from')|trans }}</th>
+                    <th scope="col" class="py-2 pr-4">{{ 'admin_feedback.active_users'|trans }}</th>
+                    <th scope="col" class="py-2 pr-4">{{ 'admin_feedback.bookings'|trans }}</th>
+                    <th scope="col" class="py-2 pr-4">{{ 'admin_feedback.ratings'|trans }}</th>
+                </tr></thead>
+                <tbody>
+                    {% for bucket in s.activity.buckets %}
+                        <tr class="border-t border-slate-100">
+                            <th scope="row" class="py-2 pr-4 text-left font-semibold whitespace-nowrap">{{ bucket.start|date('d.m.Y') }}</th>
+                            <td class="py-2 pr-4 tabular-nums">{{ bucket.activeUsers }}</td>
+                            <td class="py-2 pr-4 tabular-nums">{{ bucket.bookings }}</td>
+                            <td class="py-2 pr-4 tabular-nums">{{ bucket.ratings }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    {% for section in [
+        {title: 'admin_feedback.by_source', col: 'admin_feedback.source_col', ratings: s.ratings},
+        {title: 'admin_feedback.by_workshop', col: 'admin_feedback.workshop_col', ratings: s.workshops},
+    ] %}
+        <section class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+            <h2 class="text-lg font-black text-slate-900">{{ section.title|trans }}</h2>
+            {% if loop.first %}<p class="mt-1 text-xs text-slate-500">{{ 'admin_feedback.nps_hint'|trans({min: minResponses}) }}</p>{% endif %}
+            <div class="mt-4 overflow-x-auto">
+                <table class="w-full text-sm">
+                    <thead><tr class="text-left text-xs uppercase text-slate-400">
+                        <th scope="col" class="py-2 pr-4">{{ section.col|trans }}</th>
+                        <th scope="col" class="py-2 pr-4">{{ 'admin_feedback.responses'|trans }}</th>
+                        <th scope="col" class="py-2 pr-4">{{ 'admin_feedback.average'|trans }}</th>
+                        <th scope="col" class="py-2 pr-4">NPS</th>
+                        <th scope="col" class="py-2 pr-4">0–6</th>
+                        <th scope="col" class="py-2 pr-4">7–8</th>
+                        <th scope="col" class="py-2 pr-4">9–10</th>
+                    </tr></thead>
+                    <tbody>{{ _self.rating_rows(section.ratings) }}</tbody>
+                </table>
+            </div>
+        </section>
+    {% endfor %}
+
+    <section class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+        <h2 class="text-lg font-black text-slate-900">{{ 'admin_feedback.comments'|trans }}</h2>
+        <div class="mt-4 overflow-x-auto">
+            <table class="w-full text-sm">
+                <thead><tr class="text-left text-xs uppercase text-slate-400">
+                    <th scope="col" class="py-2 pr-4">{{ 'admin_feedback.source_col'|trans }}</th>
+                    <th scope="col" class="py-2 pr-4">{{ 'admin_feedback.score'|trans }}</th>
+                    <th scope="col" class="py-2 pr-4">{{ 'admin_feedback.comment'|trans }}</th>
+                </tr></thead>
+                <tbody>
+                    {% for c in s.comments %}
+                        <tr class="border-t border-slate-100 align-top">
+                            <th scope="row" class="py-2 pr-4 text-left font-semibold whitespace-nowrap">{{ c.source.labelKey|trans }}{% if c.workshop %}<br><span class="text-xs font-normal text-slate-500">{{ c.workshop }}</span>{% endif %}</th>
+                            <td class="py-2 pr-4 tabular-nums">{{ c.score }}</td>
+                            <td class="py-2 pr-4 whitespace-pre-wrap break-words" data-feedback-comment>{{ c.comment }}</td>
+                        </tr>
+                    {% else %}
+                        <tr><td colspan="3" class="py-3 text-slate-400">{{ 'admin_feedback.no_comments'|trans }}</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+</div>
+{% endblock %}

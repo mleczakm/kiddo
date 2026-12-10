@@ -281,3 +281,10 @@ account:
           Jeśli zmienisz zdanie, zaloguj się ponownie przed upływem tego terminu —
           to anuluje usunięcie. Dokumenty rozliczeniowe są przechowywane zgodnie z
           obowiązującymi przepisami.
+lesson_feedback:
+  subject: 'Jak minęły zajęcia {lessonTitle}?'
+  heading: 'Cześć {name}!'
+  body: 'Jak oceniasz zajęcia „{lessonTitle}”? Kliknij ocenę od 0 do 10 — na stronie możesz dodać komentarz.'
+  lowest: '0 — bardzo źle'
+  highest: '10 — znakomicie'
+  footer: 'Prosimy o ocenę najwyżej raz w tygodniu. Na stronie oceny możesz wyłączyć takie prośby.'

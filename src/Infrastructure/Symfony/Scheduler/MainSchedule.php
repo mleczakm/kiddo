@@ -13,7 +13,9 @@ use App\Application\Command\ExpireWaitlistOffers;
 use App\Application\Command\ImportTransfersFromMail;
 use App\Application\Command\IssueSubscriptionCharges;
 use App\Application\Command\Notification\DailyLessonsReminder;
+use App\Application\Command\PurgeOldFeedback;
 use App\Application\Command\PurgeOldNotifications;
+use App\Application\Command\RequestLessonFeedback;
 use App\Application\Command\SampleResourceUsage;
 use App\Application\Command\TriggerMatchPaymentForTransferForPastTransfers;
 use Symfony\Component\Scheduler\Attribute\AsSchedule;
@@ -69,6 +71,9 @@ final readonly class MainSchedule implements ScheduleProviderInterface
                 RecurringMessage::every(60, new TriggerMatchPaymentForTransferForPastTransfers()),
                 RecurringMessage::cron('5 * * * *', new CheckBookingsToMarkPast(), new \DateTimeZone('Europe/Warsaw')),
                 RecurringMessage::cron('15 3 * * *', new PurgeOldNotifications(), new \DateTimeZone('Europe/Warsaw')),
+                RecurringMessage::cron('25 3 * * *', new PurgeOldFeedback(), new \DateTimeZone('Europe/Warsaw')),
+                // Evening, after the day's lessons: one rating request per family per week at most (see ProductFeedback).
+                RecurringMessage::cron('30 19 * * *', new RequestLessonFeedback(), new \DateTimeZone('Europe/Warsaw')),
                 RecurringMessage::cron(
                     '50 3 * * *',
                     new CallbackMessageProvider(static fn() => [new AnonymizeExpiredAccounts()]),

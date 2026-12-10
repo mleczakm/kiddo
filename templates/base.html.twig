@@ -51,5 +51,6 @@
 {% if app.request.attributes.get('_route') != 'homepage' %}
     {{ include('partials/chat_assistant.html.twig', {variant: 'floating'}) }}
 {% endif %}
+{{ include('partials/_feedback_widget.html.twig') }}
 </body>
 </html>

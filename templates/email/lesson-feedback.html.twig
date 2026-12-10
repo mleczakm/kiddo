@@ -1,0 +1,19 @@
+{% trans_default_domain 'emails' %}
+
+<div style="background-color: white; border: 1px solid #e5e7eb; border-radius: 0.5rem; padding: 2rem; max-width: 32rem; text-align: center;">
+    <div style="font-size: 1.25rem; font-weight: 700; color: #583818; margin-bottom: 0.75rem;">
+        {{ 'lesson_feedback.heading'|trans({name: name}) }}
+    </div>
+    <div style="color: #374151; font-size: 0.95rem; margin-bottom: 1.25rem;">
+        {{ 'lesson_feedback.body'|trans({lessonTitle: lessonTitle}) }}
+    </div>
+    <table role="presentation" cellpadding="0" cellspacing="0" style="margin: 0 auto 0.5rem;"><tr>
+        {% for score in scores %}
+            <td style="padding: 2px;"><a href="{{ url }}?score={{ score }}" style="display: inline-block; min-width: 1.6rem; padding: 0.4rem 0.2rem; border: 1px solid #e5e7eb; border-radius: 0.35rem; color: #583818; font-weight: 700; text-decoration: none;">{{ score }}</a></td>
+        {% endfor %}
+    </tr></table>
+    <div style="display: flex; justify-content: space-between; color: #6b7280; font-size: 0.75rem; margin-bottom: 1.25rem;">
+        <span>{{ 'lesson_feedback.lowest'|trans }}</span> · <span>{{ 'lesson_feedback.highest'|trans }}</span>
+    </div>
+    <div style="color: #6b7280; font-size: 0.8rem;">{{ 'lesson_feedback.footer'|trans }}</div>
+</div>

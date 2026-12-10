@@ -126,6 +126,7 @@ admin:
     transfers: Transfers
     bookings: Bookings
     users: Users
+    feedback: Customer feedback
   upcoming_lessons:
     title: Upcoming Lessons
     manage: Manage

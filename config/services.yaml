@@ -120,6 +120,12 @@ services:
 
   App\Application\Repository\UserRepositoryInterface:
     alias: App\Infrastructure\Doctrine\Repository\UserRepository
+  App\Application\Feedback\FeedbackRequestStore:
+    alias: App\Infrastructure\Doctrine\Feedback\DbalFeedbackRequestStore
+  App\Application\Feedback\FeedbackAnswerStore:
+    alias: App\Infrastructure\Doctrine\Feedback\DbalFeedbackAnswerStore
+  App\Application\Feedback\FeedbackReportStore:
+    alias: App\Infrastructure\Doctrine\Feedback\DbalFeedbackReportStore
 
   App\Application\Repository\WaitlistEntryRepositoryInterface:
     alias: App\Infrastructure\Doctrine\Repository\WaitlistEntryRepository

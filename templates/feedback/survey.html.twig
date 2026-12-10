@@ -1,0 +1,65 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'feedback.page.title'|trans }}{% endblock %}
+
+{% block body %}
+    <main class="flex-grow">
+        <div class="page-container">
+            <div class="max-w-2xl mx-auto">
+                <h1 class="section-title text-center">{{ 'feedback.page.title'|trans }}</h1>
+                <section class="rounded-lg border bg-white shadow-sm mb-6 p-6">
+                    {% if unavailable %}
+                        <h2 class="text-lg font-semibold">{{ 'feedback.page.unavailable'|trans }}</h2>
+                        <p class="mt-2 text-gray-600">{{ 'feedback.page.unavailable_hint'|trans }}</p>
+                    {% elseif answered %}
+                        <h2 class="text-lg font-semibold" data-feedback-thanks>{{ 'feedback.page.thanks'|trans }}</h2>
+                        <p class="mt-2 text-gray-600">{{ 'feedback.page.thanks_hint'|trans }}</p>
+                        <a class="mt-4 inline-flex rounded-md bg-workshop-red px-4 py-2 text-sm font-semibold text-white hover:bg-workshop-red/90" href="{{ path('dashboard') }}">{{ 'feedback.page.back'|trans }}</a>
+                    {% else %}
+                        {% set source = survey ? survey.source : enum('App\\Application\\Feedback\\FeedbackSource').General %}
+                        <h2 class="text-lg font-semibold">{{ source.questionKey|trans({title: survey ? survey.workshopTitle : ''}) }}</h2>
+                        <p class="mt-2 text-sm text-gray-600">{{ 'feedback.page.privacy'|trans }}</p>
+                        {% if form.error %}<p class="mt-4 rounded-md bg-red-50 p-3 text-sm text-red-700" role="alert">{{ form.error|trans }}</p>{% endif %}
+                        <form method="post" class="mt-4 space-y-4">
+                            <input type="hidden" name="_token" value="{{ csrf_token('feedback') }}">
+                            {% if general %}<input type="hidden" name="key" value="{{ form.key }}">{% endif %}
+                            <fieldset>
+                                <legend class="mb-2 font-medium">{{ 'feedback.page.scale'|trans }}</legend>
+                                <div class="grid grid-cols-6 sm:grid-cols-11 gap-2">
+                                    {% for value in 0..10 %}
+                                        <label class="flex cursor-pointer flex-col items-center gap-1 rounded-md border border-gray-200 p-2 has-[:checked]:border-workshop-red has-[:checked]:bg-workshop-red/5">
+                                            <input type="radio" name="score" value="{{ value }}" required{% if form.score is same as(value) %} checked{% endif %}>
+                                            <span class="text-sm font-semibold">{{ value }}</span>
+                                        </label>
+                                    {% endfor %}
+                                </div>
+                                <div class="mt-2 flex justify-between text-xs text-gray-500"><span>{{ 'feedback.page.lowest'|trans }}</span><span>{{ 'feedback.page.highest'|trans }}</span></div>
+                            </fieldset>
+                            <label class="block">
+                                <span class="mb-1 block font-medium">{{ 'feedback.page.comment'|trans }}</span>
+                                <textarea name="comment" rows="4" maxlength="2000" class="w-full rounded-md border border-gray-300 p-2">{{ form.comment }}</textarea>
+                            </label>
+                            <button type="submit" class="inline-flex rounded-md bg-workshop-red px-4 py-2 text-sm font-semibold text-white hover:bg-workshop-red/90">{{ 'feedback.page.submit'|trans }}</button>
+                        </form>
+                    {% endif %}
+                </section>
+                {% if not unavailable %}
+                    <section class="rounded-lg border bg-white shadow-sm p-6 text-sm text-gray-600">
+                        <form method="post" action="{{ path('feedback_preferences') }}">
+                            <input type="hidden" name="_token" value="{{ csrf_token('feedback') }}">
+                            <input type="hidden" name="return" value="{{ returnTo }}">
+                            {% if optedOut %}
+                                <p>{{ 'feedback.preferences.opted_out'|trans }}</p>
+                                <input type="hidden" name="ask" value="1">
+                                <button type="submit" class="mt-2 underline hover:text-gray-900">{{ 'feedback.preferences.opt_in'|trans }}</button>
+                            {% else %}
+                                <p>{{ 'feedback.preferences.frequency'|trans }}</p>
+                                <button type="submit" class="mt-2 underline hover:text-gray-900">{{ 'feedback.preferences.opt_out'|trans }}</button>
+                            {% endif %}
+                        </form>
+                    </section>
+                {% endif %}
+            </div>
+        </div>
+    </main>
+{% endblock %}
