@@ -67,7 +67,7 @@ services:
       retries: 60
 
   e2e:
-    image: mcr.microsoft.com/playwright:v1.56.0-noble
+    image: mcr.microsoft.com/playwright:v1.66.0-noble
     working_dir: /e2e
     # Run as the host user so node_modules/ and reports are not root-owned.
     user: "${E2E_UID:-1000}:${E2E_GID:-1000}"
