@@ -16,7 +16,10 @@ use Symfony\Component\Security\Http\Attribute\IsGranted;
 /** RODO art. 15/20 self-service export: the account holder's own data as a JSON download. */
 final class AccountDataExportAction extends AbstractController
 {
-    /** @throws \UnexpectedValueException */
+    /**
+     * @throws \InvalidArgumentException
+     * @throws \UnexpectedValueException
+     */
     #[Route(
         path: [
             'en' => '/account/settings/data-export.json',
