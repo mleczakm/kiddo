@@ -33,7 +33,7 @@ swoole:
       #
       # The only reason to recycle at all was as a backstop against the HTTP worker's RSS
       # growing without bound. That growth was the swoole-bundle non-shared service-pool leak,
-      # fixed by the pinned fork (see composer.json) - confirmed on production: the HTTP
+      # fixed upstream in symfony-swoole/swoole-bundle#400. Confirmed on production: the HTTP
       # worker's RSS now plateaus around ~180 MiB and holds flat for hours instead of the old
       # ~40 MiB/h climb. So the recycle - and its hang race - buys nothing now. The
       # memory_usage healthcheck (HEALTHCHECK_MAX_RSS_MIB, default 1536) stays as the

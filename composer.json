@@ -8,11 +8,6 @@
   "repositories": [
     {
       "type": "vcs",
-      "url": "https://github.com/mleczakm/swoole-bundle.git",
-      "no-api": true
-    },
-    {
-      "type": "vcs",
       "url": "https://github.com/mleczakm/feature-flag-bundle.git",
       "no-api": true
     },
@@ -92,7 +87,7 @@
     "sentry/sentry": "^4.40.0",
     "sentry/sentry-symfony": "^5.17.2",
     "swoole-bundle/resetter-bundle": "^2.2.0",
-    "swoole-bundle/swoole-bundle": "dev-fix/symfony-8.2-services-resetter as 0.35.7",
+    "swoole-bundle/swoole-bundle": "^0.36.1",
     "swoole-bundle/z-engine": "^8.5.3",
     "symfony/asset": "8.2.*",
     "symfony/asset-mapper": "8.2.*",

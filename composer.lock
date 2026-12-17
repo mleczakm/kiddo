@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "2aa1c58fdd8c744c9b25c91d4dcf62fc",
+    "content-hash": "c6db00f9aaac838e3e219cd620fe7f87",
     "packages": [
         {
             "name": "aeon-php/calendar",
@@ -6814,16 +6814,16 @@
         },
         {
             "name": "swoole-bundle/swoole-bundle",
-            "version": "dev-fix/symfony-8.2-services-resetter",
+            "version": "v0.36.1",
             "source": {
                 "type": "git",
-                "url": "https://github.com/mleczakm/swoole-bundle.git",
-                "reference": "4bc93b4f242d20c1772eeb6c5f2e9c69976bd4a7"
+                "url": "https://github.com/symfony-swoole/swoole-bundle.git",
+                "reference": "aa523f00a117c28df30c1f0c7efc704024747bd2"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/mleczakm/swoole-bundle/zipball/4bc93b4f242d20c1772eeb6c5f2e9c69976bd4a7",
-                "reference": "4bc93b4f242d20c1772eeb6c5f2e9c69976bd4a7",
+                "url": "https://api.github.com/repos/symfony-swoole/swoole-bundle/zipball/aa523f00a117c28df30c1f0c7efc704024747bd2",
+                "reference": "aa523f00a117c28df30c1f0c7efc704024747bd2",
                 "shasum": ""
             },
             "require": {
@@ -6973,79 +6973,7 @@
                     "SwooleBundle\\SwooleBundle\\": "src"
                 }
             },
-            "autoload-dev": {
-                "psr-4": {
-                    "SwooleBundle\\SwooleBundle\\Tests\\": "tests"
-                },
-                "files": [
-                    "tests/Bridge/Tideways/TidewaysMock.php"
-                ]
-            },
-            "scripts": {
-                "console": [
-                    "php tests/Fixtures/Symfony/app/console --ansi"
-                ],
-                "static-analyse-src": [
-                    "phpstan analyze -c phpstan.neon --ansi --memory-limit=512M"
-                ],
-                "static-analyse-tests": [
-                    "phpstan analyze -c phpstan.tests.neon --ansi --memory-limit=512M"
-                ],
-                "cs-analyse": [
-                    "php-cs-fixer fix -v --dry-run --diff --stop-on-violation --ansi"
-                ],
-                "cs-fix": [
-                    "php-cs-fixer fix -v --diff --ansi"
-                ],
-                "analyse": [
-                    "@static-analyse-src",
-                    "@static-analyse-tests",
-                    "@cs-analyse"
-                ],
-                "test": [
-                    "@analyse",
-                    "@unit-tests"
-                ],
-                "feature-tests": [
-                    "paratest -c phpunit.feature.xml --processes=${PARATEST_PROCESSES:-4} --process-isolation --colors=always"
-                ],
-                "feature-tests-serial": [
-                    "phpunit tests/Feature --process-isolation --colors=always"
-                ],
-                "feature-tests-junit": [
-                    "paratest -c phpunit.feature.xml --processes=${PARATEST_PROCESSES:-4} --process-isolation --colors=always --log-junit phpunit/junit.xml"
-                ],
-                "unit-code-coverage": [
-                    "phpunit tests/Unit --coverage-php cov/unit-tests-${SWOOLE:-unknown}.cov --colors=always"
-                ],
-                "feature-code-coverage": [
-                    "COVERAGE=1 paratest -c phpunit.feature.xml --processes=${PARATEST_PROCESSES:-4} --process-isolation --coverage-php cov/feature-tests-${SWOOLE:-unknown}.cov --colors=always"
-                ],
-                "feature-code-coverage-serial": [
-                    "COVERAGE=1 phpunit tests/Feature --coverage-php cov/feature-tests-${SWOOLE:-unknown}.cov --colors=always --process-isolation"
-                ],
-                "merge-code-coverage": [
-                    "php -dmemory_limit=512M ./vendor/bin/phpcov merge cov --clover=clover.xml"
-                ],
-                "unit-tests": [
-                    "phpunit tests/Unit --colors=always"
-                ],
-                "unit-tests-junit": [
-                    "phpunit tests/Unit --colors=always --log-junit phpunit/junit.xml"
-                ],
-                "grumphp_complete": [
-                    "grumphp run --testsuite=complete"
-                ],
-                "grumphp_tests": [
-                    "grumphp run --testsuite=tests"
-                ],
-                "phpcs": [
-                    "phpcs --standard=phpcs.xml --extensions=php --tab-width=4 -sp src tests"
-                ],
-                "phpcbf": [
-                    "phpcbf --standard=phpcs.xml --extensions=php --tab-width=4 -sp src tests"
-                ]
-            },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -7064,15 +6992,30 @@
             "description": "Open/Swoole Symfony Bundle",
             "homepage": "https://github.com/symfony-swoole/swoole-bundle",
             "keywords": [
-                "Async",
-                "Bundle",
-                "HTTP",
-                "OpenSwoole",
-                "PHP",
-                "Server",
-                "Swoole"
+                "async",
+                "bundle",
+                "http",
+                "openswoole",
+                "php",
+                "server",
+                "swoole"
             ],
-            "time": "2026-12-08T23:58:46+00:00"
+            "support": {
+                "issues": "https://github.com/symfony-swoole/swoole-bundle/issues",
+                "source": "https://github.com/symfony-swoole/swoole-bundle/tree/v0.36.1"
+            },
+            "funding": [
+                {
+                    "url": "https://github.com/Rastusik",
+                    "type": "github"
+                },
+                {
+                    "url": "https://github.com/symfony-swoole",
+                    "type": "github"
+                }
+            ],
+            "time": "2026-12-11T15:19:23+00:00",
+            "published-time": "2026-12-12T10:01:13+00:00"
         },
         {
             "name": "swoole-bundle/z-engine",
@@ -20526,20 +20469,13 @@
             "version": "9999999-dev",
             "alias": "3.0.2",
             "alias_normalized": "3.0.2.0"
-        },
-        {
-            "package": "swoole-bundle/swoole-bundle",
-            "version": "dev-fix/symfony-8.2-services-resetter",
-            "alias": "0.35.7",
-            "alias_normalized": "0.35.7.0"
         }
     ],
     "minimum-stability": "stable",
     "stability-flags": {
         "mleczakm/monolog-context-bundle": 20,
         "novaway/feature-flag-bundle": 20,
-        "roave/security-advisories": 20,
-        "swoole-bundle/swoole-bundle": 20
+        "roave/security-advisories": 20
     },
     "prefer-stable": true,
     "prefer-lowest": false,
