@@ -13,20 +13,11 @@
     },
     {
       "type": "vcs",
-      "url": "https://github.com/mleczakm/swoole-bundle-mercure.git"
-    },
-    {
-      "type": "vcs",
       "url": "https://github.com/mleczakm/zip-bomb-honeypot.git"
     },
     {
       "type": "vcs",
       "url": "https://github.com/mleczakm/twig-now.git"
-    },
-    {
-      "type": "vcs",
-      "url": "https://github.com/mleczakm/swoole-bundle-observability.git",
-      "no-api": true
     },
     {
       "type": "vcs",
