@@ -143,6 +143,7 @@ jobs:
           name: test-coverage
           path: target/coverage
           if-no-files-found: error
+          retention-days: 7
 
       - name: Run smoke tests
         run: docker run --rm --network "$NETWORK_NAME" ${{ steps.meta.outputs.tags }} composer tests:smoke
