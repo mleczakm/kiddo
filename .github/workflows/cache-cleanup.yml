@@ -1,0 +1,29 @@
+name: Cache cleanup
+
+# Weekly removal of stale GitHub Actions caches. Actions storage is limited
+# (0.5 GB included) and Docker layer caches accumulate quickly, so entries
+# not accessed for more than 3 days are deleted.
+on:
+  schedule:
+    - cron: "0 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  actions: write
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Delete caches not accessed in the last 3 days
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cutoff=$(date -u -d '3 days ago' +%Y-%m-%dT%H:%M:%SZ)
+          echo "Deleting caches last accessed before $cutoff"
+          gh api "repos/${{ github.repository }}/actions/caches" --paginate \
+            --jq ".actions_caches[] | select(.last_accessed_at < \"$cutoff\") | .id" \
+            | while read -r id; do
+                echo "Deleting cache $id"
+                gh api -X DELETE "repos/${{ github.repository }}/actions/caches/$id"
+              done
