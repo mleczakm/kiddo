@@ -39,7 +39,7 @@ jobs:
           tags: kiddo-e2e-php:latest
           load: true
           cache-from: type=gha,scope=e2e-php
-          cache-to: type=gha,scope=e2e-php,mode=max
+          cache-to: type=gha,scope=e2e-php,mode=min
 
       - name: Start application stack
         run: docker compose -f compose.e2e.yaml up -d --wait php
@@ -64,7 +64,7 @@ jobs:
             e2e/playwright-report
             e2e/test-results
           if-no-files-found: ignore
-          retention-days: 14
+          retention-days: 7
 
       - name: Tear down
         if: ${{ !cancelled() }}
