@@ -26,6 +26,7 @@ final readonly class AuthCodeVerification
     /**
      * @throws \Psr\Cache\InvalidArgumentException
      * @throws \InvalidArgumentException
+     * @throws \JsonException
      * @throws \Random\RandomException
      */
     public function verify(Request $request, ValidatorInterface $validator): JsonResponse
@@ -38,6 +39,7 @@ final readonly class AuthCodeVerification
     /**
      * @throws \Psr\Cache\InvalidArgumentException
      * @throws \InvalidArgumentException
+     * @throws \JsonException
      * @throws \Random\RandomException
      */
     public function login(Request $request, ValidatorInterface $validator): JsonResponse
@@ -110,6 +112,7 @@ final readonly class AuthCodeVerification
 
     /**
      * @throws \InvalidArgumentException
+     * @throws \JsonException
      * @throws \Random\RandomException
      */
     private function successResponse(User $user, string $message): JsonResponse

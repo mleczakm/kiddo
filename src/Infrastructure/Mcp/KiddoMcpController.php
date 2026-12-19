@@ -7,6 +7,7 @@ namespace App\Infrastructure\Mcp;
 use Mcp\Server;
 use Psr\Log\LoggerInterface;
 use Symfony\Bridge\PsrHttpMessage\HttpFoundationFactoryInterface;
+use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 
@@ -38,20 +39,14 @@ final readonly class KiddoMcpController
                 'has_session' => $request->headers->has('Mcp-Session-Id'),
             ]);
 
-            return new Response(
-                json_encode([
-                    'jsonrpc' => '2.0',
-                    'id' => null,
-                    'error' => [
-                        'code' => -32_600,
-                        'message' => 'MCP POST requires a JSON-RPC body (e.g. initialize / tools/list). Empty body is not valid.',
-                    ],
-                ], JSON_THROW_ON_ERROR),
-                400,
-                [
-                    'Content-Type' => 'application/json',
+            return new JsonResponse([
+                'jsonrpc' => '2.0',
+                'id' => null,
+                'error' => [
+                    'code' => -32_600,
+                    'message' => 'MCP POST requires a JSON-RPC body (e.g. initialize / tools/list). Empty body is not valid.',
                 ],
-            );
+            ], 400);
         }
 
         $this->logger->info('MCP HTTP request', [

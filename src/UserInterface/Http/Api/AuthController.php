@@ -33,6 +33,7 @@ final class AuthController extends AbstractController
     /**
      * @throws \Psr\Cache\InvalidArgumentException
      * @throws \InvalidArgumentException
+     * @throws \JsonException
      * @throws \Random\RandomException
      */
     #[Route('/verify', name: 'api_auth_verify', methods: ['POST'])]
@@ -55,6 +56,7 @@ final class AuthController extends AbstractController
     /**
      * @throws \Psr\Cache\InvalidArgumentException
      * @throws \InvalidArgumentException
+     * @throws \JsonException
      * @throws \Random\RandomException
      */
     #[Route('/login', name: 'api_auth_login', methods: ['POST'])]

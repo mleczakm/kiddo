@@ -26,6 +26,7 @@ final class ChatSignedUrlAction extends AbstractController
 
     /**
      * @throws \InvalidArgumentException
+     * @throws \JsonException
      * @throws \LogicException
      * @throws \Random\RandomException
      */

@@ -10,8 +10,12 @@ final class ChatTokenPayload
     /** @throws \InvalidArgumentException */
     public static function decode(string $json): ChatToken
     {
-        /** @var mixed $decoded */
-        $decoded = json_decode($json, true, 512, JSON_THROW_ON_ERROR);
+        try {
+            /** @var mixed $decoded */
+            $decoded = json_decode($json, true, 512, JSON_THROW_ON_ERROR);
+        } catch (\JsonException $e) {
+            throw new \InvalidArgumentException('Invalid chat token payload', previous: $e);
+        }
         if (
             !is_array($decoded)
             || ($decoded['exp'] ?? null) === null

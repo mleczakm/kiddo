@@ -100,7 +100,11 @@ final class ToolInvokeAction extends AbstractController
             'user_id' => $actor->isGuest() ? null : $actor->userId(),
             'guest' => $actor->isGuest(),
             'ok' => $result->ok,
-            'args_hash' => hash('xxh3', json_encode($arguments, JSON_THROW_ON_ERROR)),
+            // Log-only correlation hash: never let a malformed argument fail the call.
+            'args_hash' => hash(
+                'xxh3',
+                (string) json_encode($arguments, JSON_INVALID_UTF8_SUBSTITUTE | JSON_PARTIAL_OUTPUT_ON_ERROR),
+            ),
             'error' => $result->error,
         ]);
 

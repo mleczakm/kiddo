@@ -32,6 +32,7 @@ final readonly class WebPushSender implements WebPushSenderInterface
 
     /**
      * @throws \ErrorException
+     * @throws \JsonException
      * @throws \Random\RandomException
      */
     #[\Override]

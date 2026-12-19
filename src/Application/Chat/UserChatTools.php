@@ -619,6 +619,7 @@ final readonly class UserChatTools implements ChatToolProviderInterface
     /**
      * @throws \Psr\Cache\InvalidArgumentException
      * @throws \Symfony\Component\Messenger\Exception\ExceptionInterface
+     * @throws \JsonException
      * @throws \LogicException
      * @throws \Random\RandomException
      * @throws \RuntimeException
@@ -1305,6 +1306,7 @@ final readonly class UserChatTools implements ChatToolProviderInterface
     /**
      * @throws \Psr\Cache\InvalidArgumentException
      * @throws \InvalidArgumentException
+     * @throws \JsonException
      * @throws \Random\RandomException
      */
     private function loginWithCode(ToolArguments $args): ToolResult
@@ -1397,6 +1399,7 @@ final readonly class UserChatTools implements ChatToolProviderInterface
      * Step 2: verify the emailed code and return the reservation plus a chat
      * token the agent can reuse on follow-up calls.
      * @throws \InvalidArgumentException
+     * @throws \JsonException
      * @throws \Random\RandomException
      */
     private function confirmBookingAccess(ToolArguments $args): ToolResult

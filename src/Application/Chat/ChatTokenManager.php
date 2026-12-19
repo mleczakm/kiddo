@@ -19,6 +19,7 @@ final readonly class ChatTokenManager
 
     /**
      * @throws \InvalidArgumentException
+     * @throws \JsonException
      * @throws \Random\RandomException
      */
     public function mint(User $user, ?int $ttlSeconds = null): string
@@ -36,7 +37,10 @@ final readonly class ChatTokenManager
         ]);
     }
 
-    /** @throws \Random\RandomException */
+    /**
+     * @throws \JsonException
+     * @throws \Random\RandomException
+     */
     public function mintGuest(?int $ttlSeconds = null): string
     {
         return $this->encode([
@@ -76,6 +80,8 @@ final readonly class ChatTokenManager
 
     /**
      * @param array<string, mixed> $payload
+     *
+     * @throws \JsonException
      */
     private function encode(array $payload): string
     {
