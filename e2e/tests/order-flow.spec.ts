@@ -20,17 +20,23 @@ test('a parent books a workshop, pays by transfer and the booking is confirmed',
   await expect(page.getByRole('heading').first()).toBeVisible();
   const scheduledBefore = await page.getByText(WORKSHOP).count();
 
-  // 1. Open the workshop (its page opens the booking modal for the next date) and accept the terms.
+  // 1. Viewing the workshop does not ask for acceptance before checkout.
   await page.goto('/warsztaty/demo-bobasowe-muzykowanie');
-  await page.locator('#terms').check();
+  await expect(page.locator('input[data-model="termsAccepted"]')).toHaveCount(0);
   await page.getByTestId('book-and-pay').click();
 
-  // 2. Confirm the order with the required consents.
-  await page.getByTestId('payment-terms').check();
+  // 2. Checkout shows exactly one acceptance, and the order still requires it.
+  const terms = page.getByTestId('payment-terms');
+  await expect(terms).toBeVisible();
+  await expect(page.locator('input[data-model="termsAccepted"]')).toHaveCount(1);
+  await expect(terms).not.toBeChecked();
   const withdrawal = page.getByTestId('payment-withdrawal');
   if (await withdrawal.count()) {
     await withdrawal.check();
   }
+  await expect(page.getByTestId('confirm-booking')).toBeDisabled();
+  await terms.check();
+  await expect(page.getByTestId('confirm-booking')).toBeEnabled();
   // The awaiting-payment view subscribes to the payment's Mercure topic (the hub is embedded in the
   // server); watch for the stream so the test fails loudly if push is broken instead of silently
   // falling back to the 30s poll.

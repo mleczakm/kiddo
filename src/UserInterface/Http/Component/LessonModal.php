@@ -244,20 +244,13 @@ class LessonModal extends AbstractController
     #[LiveAction]
     public function openTerms(): void
     {
-        $this->termsOpened = true;
+        $this->termsOpened = $this->hasWorkshopTerms();
     }
 
     #[LiveAction]
     public function closeTerms(): void
     {
         $this->termsOpened = false;
-    }
-
-    #[LiveAction]
-    public function acceptTermsAndClose(): void
-    {
-        $this->termsAccepted = true;
-        $this->closeTerms();
     }
 
     /**
@@ -269,6 +262,7 @@ class LessonModal extends AbstractController
     public function closeModal(): void
     {
         $this->modalOpened = false;
+        $this->termsOpened = false;
         $this->termsAccepted = false;
         $this->withdrawalAcknowledged = false;
         $this->paymentModal = false;
@@ -348,6 +342,9 @@ class LessonModal extends AbstractController
     #[LiveAction]
     public function openPaymentModal(): void
     {
+        $this->termsOpened = false;
+        $this->termsAccepted = false;
+        $this->withdrawalAcknowledged = false;
         $this->paymentModal = true;
         $this->phoneError = null;
     }
