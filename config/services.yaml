@@ -249,6 +249,15 @@ services:
       # Service handlers are constructed by the container, so Monolog's handler-level
       # `level` option does not configure this constructor argument.
       $level: !php/const Monolog\Logger::ERROR
+  app.sentry.http_client:
+    class: Sentry\HttpClient\HttpClient
+    arguments:
+      - !php/const Sentry\SentryBundle\SentryBundle::SDK_IDENTIFIER
+      - !php/const Sentry\SentryBundle\SentryBundle::SDK_VERSION
+  App\Infrastructure\Sentry\BackgroundHttpClient:
+    arguments:
+      # Explicit, because autowiring would pass this class to itself: it is the only one implementing the interface.
+      $httpClient: '@app.sentry.http_client'
   Sentry\Integration\RequestIntegration:
   Sentry\Integration\EnvironmentIntegration:
   Sentry\Integration\FrameContextifierIntegration:
