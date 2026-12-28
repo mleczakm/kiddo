@@ -9,6 +9,7 @@ use Monolog\Level;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
 use Sentry\State\HubInterface;
+use SwooleBundle\Observability\Sentry\BackgroundHttpClient;
 use Symfony\Component\Yaml\Yaml;
 
 /**
@@ -60,6 +61,17 @@ final class SentryHubServiceWiringTest extends TestCase
         $definition = $this->block(null)[SentryHandler::class] ?? null;
         static::assertIsArray($definition);
         static::assertSame(Level::Error->value, $definition['arguments']['$level'] ?? null);
+    }
+
+    public function testRequestsDoNotWaitForSentry(): void
+    {
+        /** @var array{'when@prod': array{sentry: array{options: array<string, mixed>}}} $config */
+        $config = Yaml::parseFile(dirname(__DIR__, 3) . '/config/packages/sentry.yaml', Yaml::PARSE_CONSTANT);
+
+        static::assertSame(
+            BackgroundHttpClient::class,
+            $config['when@prod']['sentry']['options']['http_client'] ?? null,
+        );
     }
 
     /**

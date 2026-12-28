@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "4b056862c3a3072710aaff32d9706799",
+    "content-hash": "3b78a4163134f35160c4822e33f2a872",
     "packages": [
         {
             "name": "aeon-php/calendar",
@@ -4002,23 +4002,24 @@
         },
         {
             "name": "mleczakm/swoole-bundle-observability",
-            "version": "v0.1.4",
+            "version": "v0.2.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/mleczakm/swoole-bundle-observability.git",
-                "reference": "9171d448d3425ea0af88f5a7ea0e57825dcebe85"
+                "reference": "f2254e102e73b896787bdd3be175a89f49e28035"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/mleczakm/swoole-bundle-observability/zipball/9171d448d3425ea0af88f5a7ea0e57825dcebe85",
-                "reference": "9171d448d3425ea0af88f5a7ea0e57825dcebe85",
+                "url": "https://api.github.com/repos/mleczakm/swoole-bundle-observability/zipball/f2254e102e73b896787bdd3be175a89f49e28035",
+                "reference": "f2254e102e73b896787bdd3be175a89f49e28035",
                 "shasum": ""
             },
             "require": {
+                "ext-swoole": "*",
                 "macpaw/symfony-health-check-bundle": "^2.1",
                 "php": "^8.3",
                 "psr/log": "^3.0",
-                "sentry/sentry": "^4.0",
+                "sentry/sentry": "^4.32",
                 "symfony/config": "^7.4 || ^8.0",
                 "symfony/dependency-injection": "^7.4 || ^8.0",
                 "symfony/filesystem": "^7.4 || ^8.0",
@@ -4028,7 +4029,11 @@
             "require-dev": {
                 "phpstan/phpstan": "^2.1",
                 "phpunit/phpunit": "^11.5 || ^12.5",
+                "sentry/sentry-symfony": "^5.18",
                 "symfony/http-client": "^7.4 || ^8.0"
+            },
+            "suggest": {
+                "sentry/sentry-symfony": "Its request contexts are kept apart per coroutine, and metrics are sent once per request"
             },
             "type": "symfony-bundle",
             "autoload": {
@@ -4057,10 +4062,10 @@
             ],
             "support": {
                 "issues": "https://github.com/mleczakm/swoole-bundle-observability/issues",
-                "source": "https://github.com/mleczakm/swoole-bundle-observability/tree/v0.1.4"
+                "source": "https://github.com/mleczakm/swoole-bundle-observability/tree/v0.2.0"
             },
-            "time": "2026-09-09T05:48:48+00:00",
-            "published-time": "2026-09-09T05:48:53+00:00"
+            "time": "2026-12-28T23:08:35+00:00",
+            "published-time": "2026-12-28T23:09:25+00:00"
         },
         {
             "name": "mleczakm/swoole-bundle-scheduler",

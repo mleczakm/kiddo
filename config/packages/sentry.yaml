@@ -6,7 +6,7 @@ when@prod:
     tracing: true
     messenger: false # Duplicates Sentry events as it is already managed through Monolog.
     options:
-      http_client: 'App\Infrastructure\Sentry\BackgroundHttpClient' # Requests must never wait for Sentry.
+      http_client: 'SwooleBundle\Observability\Sentry\BackgroundHttpClient' # Requests must never wait for Sentry.
       attach_stacktrace: false # Disabled to avoid stacktrace on pure logs
       default_integrations: true
       integrations:

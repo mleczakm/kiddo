@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Tests\Infrastructure\Sentry;
 
-use App\Infrastructure\Sentry\CoroutineRuntimeContextStorage;
 use App\Tests\Support\RecordingSentryTransport;
 use BGalati\MonologSentryHandler\SentryHandler;
 use Monolog\Level;
@@ -23,6 +22,7 @@ use Sentry\SentryBundle\EventListener\TracingRequestListener;
 use Sentry\SentrySdk;
 use Sentry\State\HubAdapter;
 use Swoole\Coroutine;
+use SwooleBundle\Observability\Sentry\CoroutineRuntimeContextStorage;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Event\ControllerEvent;
@@ -60,7 +60,7 @@ final class OverlappingRequestsSentryContextTest extends TestCase
                 ->setTransport($this->transport)
                 ->getClient(),
         );
-        CoroutineRuntimeContextStorage::register();
+        new CoroutineRuntimeContextStorage()->register();
     }
 
     #[\Override]
@@ -128,18 +128,6 @@ final class OverlappingRequestsSentryContextTest extends TestCase
         $event = $this->event('scheduled job failed');
         static::assertArrayNotHasKey('route', $event->getTags());
         static::assertNull($event->getUser()?->getId());
-    }
-
-    public function testContextsOutsideACoroutineStillStartAndEnd(): void
-    {
-        $storage = new CoroutineRuntimeContextStorage();
-        SentrySdk::setRuntimeContextStorage($storage);
-
-        SentrySdk::startContext();
-        static::assertSame(SentrySdk::getCurrentRuntimeContext(), $storage->get());
-
-        SentrySdk::endContext();
-        static::assertNull($storage->get());
     }
 
     /**

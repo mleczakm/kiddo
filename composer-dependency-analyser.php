@@ -19,6 +19,8 @@ $config->ignoreErrorsOnPackages(
         // Registered as a bundle in config/bundles.php (the embedded Mercure hub); its
         // classes are only `use`-imported by tests.
         'mleczakm/swoole-bundle-mercure',
+        // Registered as a prod-only bundle in config/bundles.php; only tests import its classes.
+        'sentry/sentry-symfony',
         // Loaded internally by symfony/runtime's bootstrap (Dotenv::bootEnv()), not
         // via a `use` statement in project code; .env/.env.prod are shipped in every
         // environment, including prod.
