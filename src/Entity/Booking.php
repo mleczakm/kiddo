@@ -370,22 +370,6 @@ class Booking
     }
 
     /**
-     * Refund specific lesson
-     * @throws \OutOfBoundsException
-     * @throws \Symfony\Component\Uid\Exception\InvalidArgumentException
-     */
-    public function refundLesson(string $lessonId, ?string $reason = null): bool
-    {
-        $newLessonMap = clone $this->getLessonsMap();
-        $result = $newLessonMap->refundLesson($lessonId, $reason);
-        if ($result) {
-            $this->lessonsMap = $newLessonMap;
-            $this->updatedAt = Clock::get()->now();
-        }
-        return $result;
-    }
-
-    /**
      * Reschedule a specific lesson
      * @throws \OutOfBoundsException
      */

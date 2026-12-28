@@ -1155,6 +1155,9 @@ final readonly class AdminChatTools implements ChatToolProviderInterface
         if ($booking === null || $lesson === null || $newLesson === null) {
             return ToolResult::failure('Booking or lesson not found');
         }
+        if ($booking->getLessons()->contains($newLesson)) {
+            return ToolResult::failure('Selected lesson is already part of this booking');
+        }
         $this->bus->dispatch(
             new RescheduleLessonBooking(
                 $booking->getId(),

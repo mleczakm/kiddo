@@ -131,6 +131,46 @@ final class AdminBookingsComponentTest extends WebTestCase
         ));
     }
 
+    public function testReschedulePickerOmitsLessonsAlreadyInTheBooking(): void
+    {
+        $admin = UserAssembler::new()->withRoles('ROLE_ADMIN')->assemble();
+        $customer = UserAssembler::new()->assemble();
+        $now = Clock::get()->now();
+        $movedAwayFrom = LessonAssembler::new()->withSchedule($now->modify('+1 day'))->assemble();
+        $current = LessonAssembler::new()->withSchedule($now->modify('+2 days'))->assemble();
+        $free = LessonAssembler::new()->withSchedule($now->modify('+3 days'))->assemble();
+        $booking = BookingAssembler::new()
+            ->withUser($customer)
+            ->withLessons($movedAwayFrom)
+            ->withStatus(Booking::STATUS_ACTIVE)
+            ->assemble();
+        foreach ([$admin, $customer, $movedAwayFrom, $current, $free, $booking] as $entity) {
+            $this->em->persist($entity);
+        }
+        $this->em->flush();
+        $booking->rescheduleLesson($movedAwayFrom, $current, $admin);
+        $this->em->flush();
+
+        $this->client->loginUser($admin);
+        $component = $this->createLiveComponent(name: AdminBookingsComponent::class, client: $this->client);
+        $component->call('toggleBookingExpansion', [
+            'bookingId' => (string) $booking->getId(),
+        ]);
+        $component->call('startReschedule', [
+            'bookingId' => (string) $booking->getId(),
+            'lessonId' => (string) $current->getId(),
+        ]);
+
+        $offered = $component
+            ->render()
+            ->crawler()
+            ->filter('select[data-model="newLessonId"] option')
+            ->extract(['value']);
+        static::assertContains((string) $free->getId(), $offered);
+        static::assertNotContains((string) $current->getId(), $offered);
+        static::assertNotContains((string) $movedAwayFrom->getId(), $offered);
+    }
+
     public function testHostOnlySeesBookingsForLessonsTheyInstruct(): void
     {
         $host = UserAssembler::new()->withRoles('ROLE_HOST')->assemble();

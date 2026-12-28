@@ -1091,6 +1091,9 @@ final readonly class UserChatTools implements ChatToolProviderInterface
         if (!$booking->canRescheduleLesson($lesson) && !$actor->isAdmin()) {
             return ToolResult::failure('Reschedule is not allowed for this booking/lesson');
         }
+        if ($booking->getLessons()->contains($newLesson)) {
+            return ToolResult::failure('Selected lesson is already part of this booking');
+        }
 
         $this->bus->dispatch(
             new RescheduleLessonBooking(

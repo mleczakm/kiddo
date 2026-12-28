@@ -124,8 +124,9 @@ readonly class RescheduleLessonBookingHandler
 
     /**
      * @throws \RuntimeException when the ticket policy / 24h rule, the target
-     *                           lesson's capacity or the booking's workflow
-     *                           state forbids the reschedule
+     *                           lesson (already in the booking, or full) or
+     *                           the booking's workflow state forbids the
+     *                           reschedule
      */
     private function assertRescheduleAllowed(
         Booking $booking,
@@ -142,6 +143,18 @@ readonly class RescheduleLessonBookingHandler
                 'rescheduledById' => $command->getRescheduledBy()->getId(),
             ]);
             throw new \RuntimeException('Reschedule is not allowed for this booking');
+        }
+
+        // A lesson the booking already has (booked, cancelled or moved away
+        // from) keeps its old occurrence, so moving onto it adds no active
+        // one: the booking could end up with none, and the seat be resold.
+        if ($booking->getLessons()->contains($newLesson)) {
+            $this->logger->warning('Reschedule target lesson is already part of the booking', [
+                'bookingId' => $booking->getId(),
+                'newLessonId' => $command->getNewLessonId(),
+                'rescheduledById' => $command->getRescheduledBy()->getId(),
+            ]);
+            throw new \RuntimeException('Selected lesson is already part of this booking');
         }
 
         if ($newLesson->getAvailableSpots() <= 0) {

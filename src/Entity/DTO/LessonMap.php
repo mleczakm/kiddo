@@ -209,22 +209,6 @@ class LessonMap implements \Countable
         return false;
     }
 
-    /**
-     * @throws \OutOfBoundsException
-     * @throws \Symfony\Component\Uid\Exception\InvalidArgumentException
-     */
-    public function refundLesson(string $lessonId, ?string $_reason = null): bool
-    {
-        $ulid = Ulid::fromString($lessonId);
-        if ($this->active->hasKey($ulid)) {
-            $bookedLesson = $this->active->get($ulid);
-            $this->cancelled->put($ulid, $bookedLesson); // For simplicity, treating refunded as cancelled
-            $this->active->remove($ulid);
-            return true;
-        }
-        return false;
-    }
-
     /** @throws \OutOfBoundsException */
     public function rescheduleLesson(Lesson $from, Lesson $to, User $rescheduledBy): void
     {

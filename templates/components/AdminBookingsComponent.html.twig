@@ -542,7 +542,7 @@
                         <select data-model="newLessonId" class="flex-1 p-2 bg-white border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
                             <option value="">{{ 'admin_dashboard.bookings.actions.reschedule_select_placeholder'|trans }}</option>
                             {% for candidate in component.getAvailableLessons() %}
-                                {% if candidate.id != lesson.id %}
+                                {% if not booking.lessons.contains(candidate) %}
                                     <option value="{{ candidate.id }}">{{ candidate.metadata.title }} — {{ candidate.schedule|date('Y-m-d H:i') }}</option>
                                 {% endif %}
                             {% endfor %}

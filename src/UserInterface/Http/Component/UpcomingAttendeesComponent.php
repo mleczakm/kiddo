@@ -338,21 +338,6 @@ final class UpcomingAttendeesComponent extends AbstractController
         $this->entityManager->flush();
     }
 
-    /**
-     * @throws \Symfony\Component\Uid\Exception\InvalidArgumentException
-     * @throws \OutOfBoundsException
-     */
-    #[LiveAction]
-    public function markToRefund(#[LiveArg] string $bookingId, #[LiveArg] string $lessonId): void
-    {
-        $booking = $this->bookingRepository->find(Ulid::fromString($bookingId));
-        if (!$booking instanceof Booking) {
-            return;
-        }
-        $booking->refundLesson($lessonId, 'Marked to refund by admin');
-        $this->entityManager->flush();
-    }
-
     #[LiveAction]
     public function openFastBooking(#[LiveArg] string $lessonId): void
     {
