@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App;
 
+use App\Infrastructure\DependencyInjection\IsolateSentryContextPerCoroutinePass;
 use App\Infrastructure\DependencyInjection\KeepTwigProfilerExtensionsUnpooledPass;
 use SwooleBundle\SwooleBundle\Bridge\Symfony\Kernel\CoroutinesSupportingKernel;
 use Symfony\Bundle\FrameworkBundle\Kernel\MicroKernelTrait;
@@ -27,5 +28,6 @@ class Kernel extends BaseKernel implements WarmableInterface
 
         // Must run before swoole-bundle's StatefulServicesPass (TYPE_BEFORE_REMOVING, -10000) reads the tags.
         $container->addCompilerPass(new KeepTwigProfilerExtensionsUnpooledPass(), PassConfig::TYPE_BEFORE_OPTIMIZATION);
+        $container->addCompilerPass(new IsolateSentryContextPerCoroutinePass());
     }
 }

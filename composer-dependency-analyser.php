@@ -51,7 +51,6 @@ $config->ignoreErrorsOnPackages(
         'nyholm/psr7',
         'phpdocumentor/reflection-docblock',
         'scienta/doctrine-json-functions',
-        'sentry/sentry-symfony',
         'swoole-bundle/resetter-bundle',
         'swoole-bundle/z-engine',
         'symfony/asset',
