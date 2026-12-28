@@ -17,10 +17,12 @@ use App\Infrastructure\Doctrine\Repository\BookingRepository;
 use App\Infrastructure\Doctrine\Repository\ChildRepository;
 use App\Infrastructure\Doctrine\Repository\LessonRepository;
 use App\Infrastructure\Doctrine\Repository\UserRepository;
+use App\Message\CancelLessonBooking;
 use Brick\Money\Money;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\Clock\Clock;
+use Symfony\Component\Messenger\MessageBusInterface;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\Component\Uid\Ulid;
 use Symfony\UX\LiveComponent\Attribute\AsLiveComponent;
@@ -114,6 +116,7 @@ final class UpcomingAttendeesComponent extends AbstractController
         private readonly UrlGeneratorInterface $urlGenerator,
         private readonly PaymentCodeGenerator $paymentCodeGenerator,
         private readonly StateMachinesInterface $stateMachines,
+        private readonly MessageBusInterface $messageBus,
     ) {
         $this->week = Clock::get()->now()->format('Y-m-d');
         $this->adminAction = '';
@@ -269,6 +272,7 @@ final class UpcomingAttendeesComponent extends AbstractController
         }
     }
 
+    /** @throws \Symfony\Component\Messenger\Exception\ExceptionInterface */
     #[LiveAction]
     public function executeAdminAction(): void
     {
@@ -288,11 +292,7 @@ final class UpcomingAttendeesComponent extends AbstractController
                     break;
 
                 case 'cancel':
-                    /** @var ?User $admin */
-                    $admin = $this->getUser();
-                    $booking->cancelLesson($currentLesson->getId()->toString(), null, $admin);
-
-                    $this->entityManager->flush();
+                    $this->cancelBookedLesson($booking, $currentLesson);
                     $this->successMessage = 'Booking cancelled successfully';
                     break;
 
@@ -609,6 +609,33 @@ final class UpcomingAttendeesComponent extends AbstractController
         $this->paymentAmount = $payment->getAmount();
         $this->paymentModalOpened = true;
         $this->actionsForBookingId = null;
+    }
+
+    /**
+     * Goes through CancelLessonBooking (routed sync) rather than the entity, so
+     * the booking-level transition, notifications and waitlist offers all happen.
+     *
+     * @throws \Symfony\Component\Messenger\Exception\ExceptionInterface
+     * @throws \LogicException
+     * @throws \RuntimeException
+     */
+    private function cancelBookedLesson(Booking $booking, Lesson $lesson): void
+    {
+        $admin = $this->getUser();
+        if (!$admin instanceof User) {
+            throw new \RuntimeException('Unable to cancel lesson: not logged in as admin');
+        }
+
+        $this->messageBus->dispatch(
+            new CancelLessonBooking($booking->getId(), $lesson->getId(), $admin, 'Cancelled by admin'),
+        );
+
+        // A cancel that isn't allowed is a logged no-op, not an exception. Re-fetch,
+        // as the entity manager may have been reset while handling the message.
+        $handledBooking = $this->bookingRepository->find($booking->getId());
+        if ($handledBooking?->isLessonCancelled($lesson) !== true) {
+            throw new \RuntimeException('This lesson can no longer be cancelled');
+        }
     }
 
     /** @throws \InvalidArgumentException */
