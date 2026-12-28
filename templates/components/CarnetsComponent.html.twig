@@ -65,7 +65,9 @@
                                 </div>
                             </div>
                             <div class="bg-muted rounded-lg h-2 mb-1">
-                                {% set progress = (booking.lessonsMap.lessons.count() > 0) ? (booking.lessonsMap.active.count()) / (booking.lessonsMap.past.count() + booking.lessonsMap.active.count()) * 100 : 0 %}
+                                {# Cancelled lessons are in neither bucket, so a carnet can have none left to count. #}
+                                {% set countedLessons = booking.lessonsMap.past.count() + booking.lessonsMap.active.count() %}
+                                {% set progress = countedLessons > 0 ? booking.lessonsMap.active.count() / countedLessons * 100 : 0 %}
                                 <div class="h-2 rounded-lg bg-workshop-green"
                                      style="width: {{ progress }}%;"></div>
                             </div>

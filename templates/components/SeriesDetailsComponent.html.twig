@@ -93,7 +93,8 @@
                                         <div class="flex items-center gap-4 w-full sm:w-auto">
                                             <!-- Mini pasek postępu -->
                                             <div class="flex-1 sm:w-32 h-2 bg-slate-100 rounded-full overflow-hidden">
-                                                {% set occupancy = (activeBookings|length / lesson.metadata.capacity) * 100 %}
+                                                {# Capacity can be lowered to 0 from the dashboard; no seats means full. #}
+                                                {% set occupancy = lesson.metadata.capacity > 0 ? (activeBookings|length / lesson.metadata.capacity) * 100 : 100 %}
                                                 <div class="h-full {{ occupancy >= 100 ? 'bg-red-500' : 'bg-green-500' }}" style="width: {{ occupancy }}%"></div>
                                             </div>
                                             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-slate-400 transition-transform {{ isExpanded ? '-rotate-90' : 'rotate-180' }}"><polyline points="6 9 12 15 18 9"></polyline></svg>

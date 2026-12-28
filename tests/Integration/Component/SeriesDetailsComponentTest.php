@@ -130,4 +130,25 @@ final class SeriesDetailsComponentTest extends WebTestCase
         static::assertStringContainsString('501 111 111', $html);
         static::assertStringNotContainsString('Country Code:', $html);
     }
+
+    public function testLessonWithZeroCapacityRendersAsFull(): void
+    {
+        $series = new Series(new ArrayCollection(), WorkshopType::WEEKLY);
+        $lesson = LessonAssembler::new()
+            ->withCapacity(0)
+            ->withSchedule(new \DateTimeImmutable('+2 days 10:00'))
+            ->assemble();
+        $lesson->setSeries($series);
+        $this->em->persist($series);
+        $this->em->persist($lesson);
+        $this->em->flush();
+
+        $component = $this->createLiveComponent(name: 'SeriesDetails', client: $this->client, data: [
+            'seriesId' => $series->getId(),
+        ]);
+        $html = (string) $component->render();
+
+        static::assertStringContainsString('Zajętość: 0 / 0 miejsc', $html);
+        static::assertStringContainsString('bg-red-500" style="width: 100%"', $html);
+    }
 }
