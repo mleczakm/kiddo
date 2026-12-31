@@ -78,7 +78,7 @@
     "sentry/sentry": "^4.40.0",
     "sentry/sentry-symfony": "^5.18.0",
     "swoole-bundle/resetter-bundle": "^2.3.0",
-    "swoole-bundle/swoole-bundle": "^0.36.1",
+    "swoole-bundle/swoole-bundle": "0.36.1",
     "swoole-bundle/z-engine": "^8.5.3",
     "symfony/asset": "8.2.*",
     "symfony/asset-mapper": "8.2.*",
