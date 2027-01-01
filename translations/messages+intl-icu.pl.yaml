@@ -557,11 +557,11 @@ booking:
   tell_us_more_footer: Administracja rozpatrzy Twoją prośbę i skontaktuje się z Tobą w ciągu 24 godzin z decyzją.
   rescheduled: Przełożona
   cancelled: Anulowana
-  accept_terms_and_close: Zaakceptuj i zamknij
-  legal_documents: Dokumenty dotyczące rezerwacji
   legal_acceptance_prefix: Akceptuję
-  legal_acceptance_text: 'Akceptuję Regulamin aplikacji, Regulamin zajęć, Politykę prywatności i regulamin danych wybranych zajęć.'
-  workshop_terms: regulamin danych tych zajęć
+  legal_acceptance_text: 'Akceptuję Regulamin aplikacji, Regulamin zajęć, Politykę prywatności i regulamin wybranych zajęć.'
+  workshop_terms: regulamin tych zajęć
+  workshop_terms_title: Regulamin tych zajęć
+  download_workshop_terms: Otwórz regulamin (PDF)
   withdrawal_ack: 'Przyjmuję do wiadomości, że zajęcia odbywają się w oznaczonym terminie i nie przysługuje mi prawo odstąpienia od umowy w terminie 14 dni (art. 38 pkt 12 ustawy o prawach konsumenta).'
   withdrawal_required: Potwierdź informację o braku prawa odstąpienia, aby kontynuować.
   precontract:
@@ -569,7 +569,7 @@ booking:
     price: 'Cena brutto: {amount} (sprzedaż zwolniona z VAT).'
     payment: Płatność przelewem lub BLIK zgodnie z kodem płatności wyświetlonym po zamówieniu.
     schedule: 'Termin: {date}. Miejsce: {venue}.'
-    returns: Zasady rezygnacji, przekładania i zwrotów
+    returns: Zasady rezygnacji, przekładania zajęć i zwrotów znajdziesz w regulaminach poniżej.
   existing_bookings: 'Istniejące rezerwacje'
   no_child: 'Brak przypisanego dziecka'
   resume_payment: 'Zapłać'

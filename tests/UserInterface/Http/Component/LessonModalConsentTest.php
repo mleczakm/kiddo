@@ -83,20 +83,43 @@ final class LessonModalConsentTest extends WebTestCase
             data: [
                 'lesson' => $lesson,
                 'modalOpened' => true,
-                'paymentModal' => true,
-                'termsAccepted' => true,
                 'closeUrl' => '/warsztaty',
             ],
             client: $client,
         );
 
+        $details = (string) $component->render();
+        static::assertStringContainsString('Regulamin tych zajęć', $details);
+        static::assertStringNotContainsString('data-model="termsAccepted"', $details);
+
+        $component->call('openTerms');
+        $preview = (string) $component->render();
+        static::assertStringContainsString('lesson-terms.pdf', $preview);
+        static::assertStringNotContainsString('href="/regulamin"', $preview);
+        static::assertStringNotContainsString('href="/regulamin-zajec"', $preview);
+        static::assertStringNotContainsString('href="/polityka-prywatnosci"', $preview);
+        static::assertStringNotContainsString('data-model="termsAccepted"', $preview);
+
+        $component->call('closeTerms');
+        $component->call('openPaymentModal');
         $html = (string) $component->render();
-        static::assertStringContainsString('/regulamin', $html);
-        static::assertStringContainsString('/polityka-prywatnosci', $html);
-        static::assertStringContainsString('lesson-terms.pdf', $html);
+        static::assertSame(1, substr_count($html, 'href="/regulamin"'));
+        static::assertSame(1, substr_count($html, 'href="/regulamin-zajec"'));
+        static::assertSame(1, substr_count($html, 'href="/polityka-prywatnosci"'));
+        static::assertSame(1, substr_count($html, 'lesson-terms.pdf'));
+        static::assertSame(1, substr_count($html, 'data-model="termsAccepted"'));
+        static::assertStringContainsString('regulamin tych zajęć', $html);
         static::assertStringContainsString('Aleja Jana Pawła II 12D, 05-250 Radzymin', $html);
         static::assertStringContainsString('Zamawiam z obowiązkiem zapłaty', $html);
 
+        $component->set('withdrawalAcknowledged', true);
+        $component->call('processPayment');
+        /** @var LessonModal $modal */
+        $modal = $component->component();
+        static::assertSame('error', $modal->paymentStatus);
+
+        $component->set('termsAccepted', true);
+        $component->set('withdrawalAcknowledged', false);
         $component->call('processPayment');
         /** @var LessonModal $modal */
         $modal = $component->component();
